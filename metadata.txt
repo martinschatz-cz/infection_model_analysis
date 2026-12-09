@@ -1,0 +1,1118 @@
+Key	Value
+ BitsPerPixel	12
+ DimensionOrder	XYCZT
+ IsInterleaved	false
+ IsRGB	false
+ LittleEndian	true
+ PixelType	uint16
+ Series 0 Name	Series 1
+ SizeC	4
+ SizeT	1
+ SizeX	512
+ SizeY	512
+ SizeZ	1
+AS Level	9999
+AbsPositionUnitName	mm
+AbsPositionValue	0.0
+Adjust Outward	0
+Adjust Retrun	0
+AnalogPMTGain	1.0
+CountingPMTGain	0.0
+CountingPMTOffset	1.600000
+CountingPMTVoltage	0
+Image 0 : AnalogPMTOffset	-10
+Image 0 : Confocal	ON
+Image 0 : ExcitationOutPutLevel	3.0
+Image 0 : PMTVoltage	490
+Image 1 : AnalogPMTOffset	0
+Image 1 : Confocal	ON
+Image 1 : ExcitationOutPutLevel	20.0
+Image 1 : PMTVoltage	720
+Image 2 : AnalogPMTOffset	0
+Image 2 : Confocal	ON
+Image 2 : ExcitationOutPutLevel	7.0
+Image 2 : PMTVoltage	530
+Image 3 : AnalogPMTOffset	0
+Image 3 : Confocal	OFF
+Image 3 : ExcitationOutPutLevel	7.0
+Image 3 : PMTVoltage	120
+LightControl	9999
+Location	
+Magnification	40.0
+Number	1
+ObjectiveLens NAValue	0.95
+ObjectiveLens Name	UPLSAPO  40X 2  NA:0.95
+ObjectiveLens WDValue	9999.0
+Observation Mode	LSM
+PMTDetectingMode	Analog
+Pan Scale	2
+Path	.\
+Piezo AbsPositionUnitName	nm
+Piezo AbsPositionValue	0
+PinholeDiameter	144000
+PinholeScale	1
+Resolution	10.0
+RotationValue	0.0
+RotationValue After Clip	0
+RotationValue Before Clip	0
+SamplingClock	100000
+ScanSpeed	10.0
+Step	0.0
+Time Per Frame	13054080.000
+Time Per Line	24960.000
+Time Per Pixel	10.0
+Time Per Series	39177240.000
+X Pinhole	-981
+XPanValue	0
+Y Pinhole	-291
+YPanValue	0
+ZoomValue	1.0
+[Acquisition Parameters Common] Acquisition Device	FV1000
+[Acquisition Parameters Common] AcquisitionMode	0
+[Acquisition Parameters Common] Assign Dye Manually	1
+[Acquisition Parameters Common] Auto C.A	1
+[Acquisition Parameters Common] Auto HV	0
+[Acquisition Parameters Common] EveryTrigger Enable	0
+[Acquisition Parameters Common] FindMode	1
+[Acquisition Parameters Common] GUI StartScanMode	0
+[Acquisition Parameters Common] GUI StopScanMode	0
+[Acquisition Parameters Common] ImageCaputreDate	'2026-12-01 15:55:16'
+[Acquisition Parameters Common] ImageCaputreDate+MilliSec	687
+[Acquisition Parameters Common] IntegrationCount	3
+[Acquisition Parameters Common] IntegrationType	Frame Kalman
+[Acquisition Parameters Common] LaserTransmissivity01	3.0
+[Acquisition Parameters Common] LaserTransmissivity02	20.0
+[Acquisition Parameters Common] LaserTransmissivity03	7.0
+[Acquisition Parameters Common] LaserTransmissivity04	5.8
+[Acquisition Parameters Common] LaserWavelength01	405
+[Acquisition Parameters Common] LaserWavelength02	488
+[Acquisition Parameters Common] LaserWavelength03	561
+[Acquisition Parameters Common] LaserWavelength04	633
+[Acquisition Parameters Common] LightPath	2
+[Acquisition Parameters Common] Number of use Laser	4
+[Acquisition Parameters Common] Observation Mode	3
+[Acquisition Parameters Common] RegionMode	None
+[Acquisition Parameters Common] SamplingClock	100000
+[Acquisition Parameters Common] ScanDirection	Oneway
+[Acquisition Parameters Common] ScanMode	XY
+[Acquisition Parameters Common] ScanRegionMode	1
+[Acquisition Parameters Common] SequentialMode	Line
+[Acquisition Parameters Common] StartScan InputTrigegr	0
+[Acquisition Parameters Common] StartScan InputTrigger Enable	0
+[Acquisition Parameters Common] StartScan OutputTrigger	0
+[Acquisition Parameters Common] StartScan OutputTrigger Enable	0
+[Acquisition Parameters Common] StartScanTime	0
+[Acquisition Parameters Common] StopScan InputTrigger	0
+[Acquisition Parameters Common] StopScan InputTrigger Enable	0
+[Acquisition Parameters Common] StopScan OutputTrigger	0
+[Acquisition Parameters Common] StopScan OutputTrigger Enable	0
+[Acquisition Parameters Common] StopScanTime	0
+[Acquisition Parameters Common] Total Number of Laser	6
+[Acquisition Parameters Common] Total Number of Sequential	4
+[Acquisition Parameters Common] Z Slices Check	0
+[Acquisition Parameters Common] Z Stepsize Check	1
+[Acquisition Parameters Common] ZoomValue	1.0
+[Axis 0 Parameters Common] AbsolutePosition	0.0
+[Axis 0 Parameters Common] AxisCode	X
+[Axis 0 Parameters Common] AxisName	X
+[Axis 0 Parameters Common] CalibrateValueA	100.0
+[Axis 0 Parameters Common] CalibrateValueB	0.0
+[Axis 0 Parameters Common] ClipPosition	0
+[Axis 0 Parameters Common] EndPosition	317.331
+[Axis 0 Parameters Common] GUI MaxSize	512
+[Axis 0 Parameters Common] MaxSize	512
+[Axis 0 Parameters Common] PixUnit	um
+[Axis 0 Parameters Common] StartPosition	0.0
+[Axis 0 Parameters Common] UnitName	um
+[Axis 1 Parameters Common] AbsolutePosition	0.0
+[Axis 1 Parameters Common] AxisCode	Y
+[Axis 1 Parameters Common] AxisName	Y
+[Axis 1 Parameters Common] CalibrateValueA	100.0
+[Axis 1 Parameters Common] CalibrateValueB	0.0
+[Axis 1 Parameters Common] ClipPosition	0
+[Axis 1 Parameters Common] EndPosition	317.331
+[Axis 1 Parameters Common] GUI MaxSize	512
+[Axis 1 Parameters Common] MaxSize	512
+[Axis 1 Parameters Common] PixUnit	um
+[Axis 1 Parameters Common] StartPosition	0.0
+[Axis 1 Parameters Common] UnitName	um
+[Axis 2 Parameters Common] AbsolutePosition	0.0
+[Axis 2 Parameters Common] AxisCode	C
+[Axis 2 Parameters Common] AxisName	Ch
+[Axis 2 Parameters Common] CalibrateValueA	100.0
+[Axis 2 Parameters Common] CalibrateValueB	0.0
+[Axis 2 Parameters Common] EndPosition	4.0
+[Axis 2 Parameters Common] GUI MaxSize	4
+[Axis 2 Parameters Common] MaxSize	4
+[Axis 2 Parameters Common] PixUnit	Ch
+[Axis 2 Parameters Common] StartPosition	1.0
+[Axis 2 Parameters Common] UnitName	Ch
+[Axis 3 Parameters Common] AbsolutePosition	1474490.0
+[Axis 3 Parameters Common] AxisCode	Z
+[Axis 3 Parameters Common] AxisName	Z
+[Axis 3 Parameters Common] AxisZControlUnit	PSU
+[Axis 3 Parameters Common] CalibrateValueA	100.0
+[Axis 3 Parameters Common] CalibrateValueB	0.0
+[Axis 3 Parameters Common] EndPosition	-190270.0
+[Axis 3 Parameters Common] GUI MaxSize	29
+[Axis 3 Parameters Common] Interval	140
+[Axis 3 Parameters Common] MaxSize	29
+[Axis 3 Parameters Common] Piezo Z Slice	0
+[Axis 3 Parameters Common] Piezo Z Start Position	0
+[Axis 3 Parameters Common] Piezo Z Step	0
+[Axis 3 Parameters Common] PixUnit	nm
+[Axis 3 Parameters Common] Start Absolute Position	1284360
+[Axis 3 Parameters Common] StartPosition	-190130.0
+[Axis 3 Parameters Common] Stop Absolute Position	1288280
+[Axis 3 Parameters Common] UnitName	nm
+[Axis 4 Parameters Common] AbsolutePosition	0.0
+[Axis 4 Parameters Common] AxisCode	T
+[Axis 4 Parameters Common] AxisName	T
+[Axis 4 Parameters Common] CalibrateValueA	100.0
+[Axis 4 Parameters Common] CalibrateValueB	0.0
+[Axis 4 Parameters Common] EndPosition	12828.0
+[Axis 4 Parameters Common] GUI MaxSize	0
+[Axis 4 Parameters Common] Interval	0
+[Axis 4 Parameters Common] MaxSize	0
+[Axis 4 Parameters Common] PixUnit	ms
+[Axis 4 Parameters Common] StartPosition	0.0
+[Axis 4 Parameters Common] UnitName	ms
+[Axis 5 Parameters Common] AbsolutePosition	0.0
+[Axis 5 Parameters Common] AxisCode	A
+[Axis 5 Parameters Common] AxisName	Angle
+[Axis 5 Parameters Common] CalibrateValueA	100.0
+[Axis 5 Parameters Common] CalibrateValueB	0.0
+[Axis 5 Parameters Common] EndPosition	0.0
+[Axis 5 Parameters Common] GUI MaxSize	0
+[Axis 5 Parameters Common] MaxSize	0
+[Axis 5 Parameters Common] PixUnit	deg
+[Axis 5 Parameters Common] StartPosition	0.0
+[Axis 5 Parameters Common] UnitName	deg
+[Axis 6 Parameters Common] AbsolutePosition	0.0
+[Axis 6 Parameters Common] AxisCode	L
+[Axis 6 Parameters Common] AxisName	Lambda
+[Axis 6 Parameters Common] CH Number	2
+[Axis 6 Parameters Common] CalibrateValueA	100.0
+[Axis 6 Parameters Common] CalibrateValueB	0.0
+[Axis 6 Parameters Common] EndPosition	400.0
+[Axis 6 Parameters Common] GUI MaxSize	0
+[Axis 6 Parameters Common] Interval	1
+[Axis 6 Parameters Common] MaxSize	0
+[Axis 6 Parameters Common] PixUnit	nm
+[Axis 6 Parameters Common] Resolution	10
+[Axis 6 Parameters Common] Start Absolute Position	400
+[Axis 6 Parameters Common] StartPosition	400.0
+[Axis 6 Parameters Common] Stop Absolute Position	400
+[Axis 6 Parameters Common] UnitName	nm
+[Axis 7 Parameters Common] AbsolutePosition	0.0
+[Axis 7 Parameters Common] AxisCode	P
+[Axis 7 Parameters Common] AxisName	Point
+[Axis 7 Parameters Common] CalibrateValueA	100.0
+[Axis 7 Parameters Common] CalibrateValueB	0.0
+[Axis 7 Parameters Common] EndPosition	0.0
+[Axis 7 Parameters Common] GUI MaxSize	0
+[Axis 7 Parameters Common] MaxSize	0
+[Axis 7 Parameters Common] PixUnit	mm
+[Axis 7 Parameters Common] StartPosition	0.0
+[Axis 7 Parameters Common] UnitName	mm
+[Axis 8 Parameters Common] AbsolutePosition	0.0
+[Axis 8 Parameters Common] AxisCode	Q
+[Axis 8 Parameters Common] AxisName	Unknown
+[Axis 8 Parameters Common] CalibrateValueA	100.0
+[Axis 8 Parameters Common] CalibrateValueB	0.0
+[Axis 8 Parameters Common] EndPosition	0.0
+[Axis 8 Parameters Common] GUI MaxSize	0
+[Axis 8 Parameters Common] MaxSize	0
+[Axis 8 Parameters Common] PixUnit	Unknown
+[Axis 8 Parameters Common] StartPosition	0.0
+[Axis 8 Parameters Common] UnitName	Unknown
+[Axis Parameter Common] AxisCount	3
+[Axis Parameter Common] AxisOrder	XYC
+[Bleach GUI Parameters Common] UseScanner	3
+[Channel 1 Parameters] AnalogPMTGain	1000
+[Channel 1 Parameters] AnalogPMTOffset	-1000
+[Channel 1 Parameters] AnalogPMTVoltage	490
+[Channel 1 Parameters] BF Name	BA430-470
+[Channel 1 Parameters] BF Position	4
+[Channel 1 Parameters] BF Range	0
+[Channel 1 Parameters] CH Name	CH1
+[Channel 1 Parameters] Confocal	ON
+[Channel 1 Parameters] CountingPMTGain	0
+[Channel 1 Parameters] CountingPMTOffset	160
+[Channel 1 Parameters] CountingPMTVoltage	0
+[Channel 1 Parameters] Device CH Number	1
+[Channel 1 Parameters] DyeName
+[Channel 1 Parameters] EmissionDM Name	SDM490
+[Channel 1 Parameters] EmissionDM Position	5
+[Channel 1 Parameters] EmissionWavelength	0
+[Channel 1 Parameters] ExcitationDM Name	DM405\488\561\633
+[Channel 1 Parameters] ExcitationDM Position	3
+[Channel 1 Parameters] ExcitationWavelength	405
+[Channel 1 Parameters] LaserCombType	1
+[Channel 1 Parameters] LaserNDLevel	30
+[Channel 1 Parameters] LaserNDLevelScale	5
+[Channel 1 Parameters] LaserTargetUnit	2
+[Channel 1 Parameters] LightType	Fluorescence
+[Channel 1 Parameters] PMTDetectingMode	0
+[Channel 1 Parameters] Physical CH Number	1
+[Channel 1 Parameters] SequentialNumber	1
+[Channel 1 Parameters] Spectrum CH Enable	0
+[Channel 2 Parameters] AnalogPMTGain	1000
+[Channel 2 Parameters] AnalogPMTOffset	0
+[Channel 2 Parameters] AnalogPMTVoltage	720
+[Channel 2 Parameters] BF Name	BA505-540
+[Channel 2 Parameters] BF Position	4
+[Channel 2 Parameters] BF Range	0
+[Channel 2 Parameters] CH Name	CH2
+[Channel 2 Parameters] Confocal	ON
+[Channel 2 Parameters] CountingPMTGain	0
+[Channel 2 Parameters] CountingPMTOffset	160
+[Channel 2 Parameters] CountingPMTVoltage	0
+[Channel 2 Parameters] Device CH Number	2
+[Channel 2 Parameters] DyeName
+[Channel 2 Parameters] EmissionDM Name	SDM560
+[Channel 2 Parameters] EmissionDM Position	4
+[Channel 2 Parameters] EmissionWavelength	0
+[Channel 2 Parameters] ExcitationDM Name	DM405\488\561\633
+[Channel 2 Parameters] ExcitationDM Position	3
+[Channel 2 Parameters] ExcitationWavelength	488
+[Channel 2 Parameters] LaserCombType	1
+[Channel 2 Parameters] LaserNDLevel	200
+[Channel 2 Parameters] LaserNDLevelScale	5
+[Channel 2 Parameters] LaserTargetUnit	2
+[Channel 2 Parameters] LightType	Fluorescence
+[Channel 2 Parameters] PMTDetectingMode	0
+[Channel 2 Parameters] Physical CH Number	2
+[Channel 2 Parameters] SequentialNumber	2
+[Channel 2 Parameters] Spectrum CH Enable	0
+[Channel 3 Parameters] AnalogPMTGain	1000
+[Channel 3 Parameters] AnalogPMTOffset	0
+[Channel 3 Parameters] AnalogPMTVoltage	530
+[Channel 3 Parameters] BF Name	BA655-755
+[Channel 3 Parameters] BF Position	3
+[Channel 3 Parameters] BF Range	0
+[Channel 3 Parameters] CH Name	CH3
+[Channel 3 Parameters] Confocal	ON
+[Channel 3 Parameters] CountingPMTGain	0
+[Channel 3 Parameters] CountingPMTOffset	160
+[Channel 3 Parameters] CountingPMTVoltage	0
+[Channel 3 Parameters] Device CH Number	3
+[Channel 3 Parameters] DyeName
+[Channel 3 Parameters] EmissionDM Name	Mirror
+[Channel 3 Parameters] EmissionDM Position	1
+[Channel 3 Parameters] EmissionWavelength	0
+[Channel 3 Parameters] ExcitationDM Name	DM405\488\561\633
+[Channel 3 Parameters] ExcitationDM Position	3
+[Channel 3 Parameters] ExcitationWavelength	561
+[Channel 3 Parameters] LaserCombType	1
+[Channel 3 Parameters] LaserNDLevel	70
+[Channel 3 Parameters] LaserNDLevelScale	5
+[Channel 3 Parameters] LaserTargetUnit	2
+[Channel 3 Parameters] LightType	Fluorescence
+[Channel 3 Parameters] PMTDetectingMode	0
+[Channel 3 Parameters] Physical CH Number	3
+[Channel 3 Parameters] SequentialNumber	3
+[Channel 3 Parameters] Spectrum CH Enable	0
+[Channel 4 Parameters] AnalogPMTGain	1000
+[Channel 4 Parameters] AnalogPMTOffset	0
+[Channel 4 Parameters] AnalogPMTVoltage	120
+[Channel 4 Parameters] BF Name
+[Channel 4 Parameters] BF Position	0
+[Channel 4 Parameters] BF Range	0
+[Channel 4 Parameters] CH Name	TD1
+[Channel 4 Parameters] Confocal	OFF
+[Channel 4 Parameters] CountingPMTGain	0
+[Channel 4 Parameters] CountingPMTOffset	160
+[Channel 4 Parameters] CountingPMTVoltage	0
+[Channel 4 Parameters] Device CH Number	1
+[Channel 4 Parameters] DyeName
+[Channel 4 Parameters] EmissionDM Name
+[Channel 4 Parameters] EmissionDM Position	0
+[Channel 4 Parameters] EmissionWavelength	0
+[Channel 4 Parameters] ExcitationDM Name	DM405\488\561\633
+[Channel 4 Parameters] ExcitationDM Position	3
+[Channel 4 Parameters] ExcitationWavelength	561
+[Channel 4 Parameters] LaserCombType	1
+[Channel 4 Parameters] LaserNDLevel	70
+[Channel 4 Parameters] LaserNDLevelScale	5
+[Channel 4 Parameters] LaserTargetUnit	2
+[Channel 4 Parameters] LightType	Transmitted Light
+[Channel 4 Parameters] PMTDetectingMode	0
+[Channel 4 Parameters] Physical CH Number	4
+[Channel 4 Parameters] SequentialNumber	4
+[Channel 4 Parameters] Spectrum CH Enable	0
+[Corr Bright] Corr Bright OnOff	0
+[Corr Bright] Corr Bright ZPos Count	0
+[File Info] DataName	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oib
+[File Info] FileFormat	Olympus Image Format
+[File Info] FileType	GrayScale
+[File Info] Path	C:\Program Files (x86)\OlympusMicro\FV10-ASW\Users\Tibor Malinsk\
+[File Info] UserName	Denisa
+[GUI Channel 1 Parameters] AnalogPMTGain	1000
+[GUI Channel 1 Parameters] AnalogPMTOffset	-1000
+[GUI Channel 1 Parameters] AnalogPMTVoltage	490
+[GUI Channel 1 Parameters] BF Name	BA430-470
+[GUI Channel 1 Parameters] BF Position	4
+[GUI Channel 1 Parameters] BF Range	0
+[GUI Channel 1 Parameters] CH Activate	1
+[GUI Channel 1 Parameters] CH Name	CH1
+[GUI Channel 1 Parameters] Confocal	ON
+[GUI Channel 1 Parameters] CountingPMTGain	0
+[GUI Channel 1 Parameters] CountingPMTOffset	160
+[GUI Channel 1 Parameters] CountingPMTVoltage	0
+[GUI Channel 1 Parameters] Device CH Number	1
+[GUI Channel 1 Parameters] DyeName
+[GUI Channel 1 Parameters] EmissionDM Name	SDM490
+[GUI Channel 1 Parameters] EmissionDM Position	5
+[GUI Channel 1 Parameters] EmissionWavelength	0
+[GUI Channel 1 Parameters] ExcitationDM Name	DM405\488\561\633
+[GUI Channel 1 Parameters] ExcitationDM Position	3
+[GUI Channel 1 Parameters] ExcitationWavelength	405
+[GUI Channel 1 Parameters] LaserCombType	1
+[GUI Channel 1 Parameters] LaserNDLevel	30
+[GUI Channel 1 Parameters] LaserNDLevelScale	5
+[GUI Channel 1 Parameters] LaserTargetUnit	2
+[GUI Channel 1 Parameters] LightType	Fluorescence
+[GUI Channel 1 Parameters] PMTDetectingMode	0
+[GUI Channel 1 Parameters] Physical CH Number	1
+[GUI Channel 1 Parameters] SequentialNumber	1
+[GUI Channel 1 Parameters] Spectrum CH Enable	0
+[GUI Channel 2 Parameters] AnalogPMTGain	1000
+[GUI Channel 2 Parameters] AnalogPMTOffset	0
+[GUI Channel 2 Parameters] AnalogPMTVoltage	720
+[GUI Channel 2 Parameters] BF Name	BA505-540
+[GUI Channel 2 Parameters] BF Position	4
+[GUI Channel 2 Parameters] BF Range	0
+[GUI Channel 2 Parameters] CH Activate	1
+[GUI Channel 2 Parameters] CH Name	CH2
+[GUI Channel 2 Parameters] Confocal	ON
+[GUI Channel 2 Parameters] CountingPMTGain	0
+[GUI Channel 2 Parameters] CountingPMTOffset	160
+[GUI Channel 2 Parameters] CountingPMTVoltage	0
+[GUI Channel 2 Parameters] Device CH Number	2
+[GUI Channel 2 Parameters] DyeName
+[GUI Channel 2 Parameters] EmissionDM Name	SDM560
+[GUI Channel 2 Parameters] EmissionDM Position	4
+[GUI Channel 2 Parameters] EmissionWavelength	0
+[GUI Channel 2 Parameters] ExcitationDM Name	DM405\488\561\633
+[GUI Channel 2 Parameters] ExcitationDM Position	3
+[GUI Channel 2 Parameters] ExcitationWavelength	488
+[GUI Channel 2 Parameters] LaserCombType	1
+[GUI Channel 2 Parameters] LaserNDLevel	200
+[GUI Channel 2 Parameters] LaserNDLevelScale	5
+[GUI Channel 2 Parameters] LaserTargetUnit	2
+[GUI Channel 2 Parameters] LightType	Fluorescence
+[GUI Channel 2 Parameters] PMTDetectingMode	0
+[GUI Channel 2 Parameters] Physical CH Number	2
+[GUI Channel 2 Parameters] SequentialNumber	2
+[GUI Channel 2 Parameters] Spectrum CH Enable	0
+[GUI Channel 3 Parameters] AnalogPMTGain	1000
+[GUI Channel 3 Parameters] AnalogPMTOffset	0
+[GUI Channel 3 Parameters] AnalogPMTVoltage	530
+[GUI Channel 3 Parameters] BF Name	BA655-755
+[GUI Channel 3 Parameters] BF Position	3
+[GUI Channel 3 Parameters] BF Range	0
+[GUI Channel 3 Parameters] CH Activate	1
+[GUI Channel 3 Parameters] CH Name	CH3
+[GUI Channel 3 Parameters] Confocal	ON
+[GUI Channel 3 Parameters] CountingPMTGain	0
+[GUI Channel 3 Parameters] CountingPMTOffset	160
+[GUI Channel 3 Parameters] CountingPMTVoltage	0
+[GUI Channel 3 Parameters] Device CH Number	3
+[GUI Channel 3 Parameters] DyeName
+[GUI Channel 3 Parameters] EmissionDM Name	Mirror
+[GUI Channel 3 Parameters] EmissionDM Position	1
+[GUI Channel 3 Parameters] EmissionWavelength	0
+[GUI Channel 3 Parameters] ExcitationDM Name	DM405\488\561\633
+[GUI Channel 3 Parameters] ExcitationDM Position	3
+[GUI Channel 3 Parameters] ExcitationWavelength	561
+[GUI Channel 3 Parameters] LaserCombType	1
+[GUI Channel 3 Parameters] LaserNDLevel	70
+[GUI Channel 3 Parameters] LaserNDLevelScale	5
+[GUI Channel 3 Parameters] LaserTargetUnit	2
+[GUI Channel 3 Parameters] LightType	Fluorescence
+[GUI Channel 3 Parameters] PMTDetectingMode	0
+[GUI Channel 3 Parameters] Physical CH Number	3
+[GUI Channel 3 Parameters] SequentialNumber	3
+[GUI Channel 3 Parameters] Spectrum CH Enable	0
+[GUI Channel 4 Parameters] AnalogPMTGain	1000
+[GUI Channel 4 Parameters] AnalogPMTOffset	0
+[GUI Channel 4 Parameters] AnalogPMTVoltage	120
+[GUI Channel 4 Parameters] BF Name
+[GUI Channel 4 Parameters] BF Position	0
+[GUI Channel 4 Parameters] BF Range	0
+[GUI Channel 4 Parameters] CH Activate	1
+[GUI Channel 4 Parameters] CH Name	TD1
+[GUI Channel 4 Parameters] Confocal	OFF
+[GUI Channel 4 Parameters] CountingPMTGain	0
+[GUI Channel 4 Parameters] CountingPMTOffset	160
+[GUI Channel 4 Parameters] CountingPMTVoltage	0
+[GUI Channel 4 Parameters] Device CH Number	1
+[GUI Channel 4 Parameters] DyeName
+[GUI Channel 4 Parameters] EmissionDM Name
+[GUI Channel 4 Parameters] EmissionDM Position	0
+[GUI Channel 4 Parameters] EmissionWavelength	0
+[GUI Channel 4 Parameters] ExcitationDM Name	DM405\488\561\633
+[GUI Channel 4 Parameters] ExcitationDM Position	3
+[GUI Channel 4 Parameters] ExcitationWavelength	561
+[GUI Channel 4 Parameters] LaserCombType	1
+[GUI Channel 4 Parameters] LaserNDLevel	70
+[GUI Channel 4 Parameters] LaserNDLevelScale	5
+[GUI Channel 4 Parameters] LaserTargetUnit	2
+[GUI Channel 4 Parameters] LightType	Transmitted Light
+[GUI Channel 4 Parameters] PMTDetectingMode	0
+[GUI Channel 4 Parameters] Physical CH Number	4
+[GUI Channel 4 Parameters] SequentialNumber	4
+[GUI Channel 4 Parameters] Spectrum CH Enable	0
+[HDRI_Info] CurrentPosition	1
+[HDRI_Info] Enable_Laser	1
+[HDRI_Info] Enable_PMT	0
+[HDRI_Info] ExposureType	0
+[HDRI_Info] HDRI_Convert	0
+[HDRI_Info] HDRI_Count	0
+[HDRI_Info] HDRI_OnOff	0
+[HDRI_Info] RatioValue_HV	200
+[HDRI_Info] RatioValue_NDLevel	200
+[Laser 0 Parameters] Laser Enable	1
+[Laser 0 Parameters] LaserCombinerType	1
+[Laser 0 Parameters] LaserTransmissivity	30
+[Laser 0 Parameters] LaserWavelength	405
+[Laser 0 Parameters] ND Scale	5
+[Laser 1 Parameters] Laser Enable	0
+[Laser 1 Parameters] LaserCombinerType	1
+[Laser 1 Parameters] LaserTransmissivity	60
+[Laser 1 Parameters] LaserWavelength	458
+[Laser 1 Parameters] ND Scale	5
+[Laser 2 Parameters] Laser Enable	1
+[Laser 2 Parameters] LaserCombinerType	1
+[Laser 2 Parameters] LaserTransmissivity	200
+[Laser 2 Parameters] LaserWavelength	488
+[Laser 2 Parameters] ND Scale	5
+[Laser 3 Parameters] Laser Enable	0
+[Laser 3 Parameters] LaserCombinerType	1
+[Laser 3 Parameters] LaserTransmissivity	130
+[Laser 3 Parameters] LaserWavelength	515
+[Laser 3 Parameters] ND Scale	5
+[Laser 4 Parameters] Laser Enable	1
+[Laser 4 Parameters] LaserCombinerType	1
+[Laser 4 Parameters] LaserTransmissivity	70
+[Laser 4 Parameters] LaserWavelength	561
+[Laser 4 Parameters] ND Scale	5
+[Laser 5 Parameters] Laser Enable	1
+[Laser 5 Parameters] LaserCombinerType	1
+[Laser 5 Parameters] LaserTransmissivity	58
+[Laser 5 Parameters] LaserWavelength	633
+[Laser 5 Parameters] ND Scale	5
+[ProfileSaveInfo] FrameCount	4
+[ProfileSaveInfo] LUTCount	4
+[ProfileSaveInfo] LutFileName0	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_LUT1.lut
+[ProfileSaveInfo] LutFileName1	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_LUT2.lut
+[ProfileSaveInfo] LutFileName2	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_LUT3.lut
+[ProfileSaveInfo] LutFileName3	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_LUT4.lut
+[ProfileSaveInfo] Name	COFAImages
+[ProfileSaveInfo] ObjectCount	10
+[ProfileSaveInfo] PtyFileNameE	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_C004.pty
+[ProfileSaveInfo] PtyFileNameS	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_C001.pty
+[ProfileSaveInfo] PtyFileNameT1	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_%s.pty
+[ProfileSaveInfo] PtyFileNameT2	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_C%03d.pty
+[ProfileSaveInfo] PtyFileNameThumbnail0	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_Thumb.pty
+[ProfileSaveInfo] ROICount	1
+[ProfileSaveInfo] ROICountEx	0
+[ProfileSaveInfo] ReferenceFrameCount	0
+[ProfileSaveInfo] RoiFileName0	20261201_beas2b-fixed_Ts-15m_40x_4ch_h-05ugml_gfp-pos_pi-10ugml_br_bact-pos_atb-neg_sample-C_D.oif.files\s_531444232-607436734.roi
+[ProfileSaveInfo] Version	2.0.0.0
+[Reference Image Parameter] HeightConvertValue	0.621
+[Reference Image Parameter] HeightUnit	um
+[Reference Image Parameter] ImageDepth	2
+[Reference Image Parameter] ImageHeight	512
+[Reference Image Parameter] ImageWidth	512
+[Reference Image Parameter] PixConvertValue	1.0
+[Reference Image Parameter] PixUnit	Intensity
+[Reference Image Parameter] ValidBitCounts	12
+[Reference Image Parameter] WidthConvertValue	0.621
+[Reference Image Parameter] WidthUnit	um
+[Sequential Group 0 Parameters Common] ChannelIndex  0	0
+[Sequential Group 0 Parameters Common] ChannelIndex  1	0
+[Sequential Group 0 Parameters Common] ChannelIndex  2	0
+[Sequential Group 0 Parameters Common] ChannelIndex  3	0
+[Sequential Group 0 Parameters Common] ChannelIndex  4	0
+[Sequential Group 0 Parameters Common] ChannelIndex  5	0
+[Sequential Group 0 Parameters Common] ChannelIndex  6	0
+[Sequential Group 0 Parameters Common] ChannelIndex  7	0
+[Sequential Group 0 Parameters Common] ChannelIndex  8	0
+[Sequential Group 0 Parameters Common] ChannelIndex  9	0
+[Sequential Group 0 Parameters Common] ChannelIndex 10	0
+[Sequential Group 0 Parameters Common] ChannelIndex 11	0
+[Sequential Group 0 Parameters Common] ChannelIndex 12	0
+[Sequential Group 0 Parameters Common] ChannelIndex 13	0
+[Sequential Group 0 Parameters Common] ChannelIndex 14	0
+[Sequential Group 0 Parameters Common] ChannelIndex 15	0
+[Sequential Group 0 Parameters Common] Sequential Enable	1
+[Sequential Group 0 Parameters Common] Sequential NumberOfChannel	1
+[Sequential Group 1 Parameters Common] ChannelIndex  0	1
+[Sequential Group 1 Parameters Common] ChannelIndex  1	0
+[Sequential Group 1 Parameters Common] ChannelIndex  2	0
+[Sequential Group 1 Parameters Common] ChannelIndex  3	0
+[Sequential Group 1 Parameters Common] ChannelIndex  4	0
+[Sequential Group 1 Parameters Common] ChannelIndex  5	0
+[Sequential Group 1 Parameters Common] ChannelIndex  6	0
+[Sequential Group 1 Parameters Common] ChannelIndex  7	0
+[Sequential Group 1 Parameters Common] ChannelIndex  8	0
+[Sequential Group 1 Parameters Common] ChannelIndex  9	0
+[Sequential Group 1 Parameters Common] ChannelIndex 10	0
+[Sequential Group 1 Parameters Common] ChannelIndex 11	0
+[Sequential Group 1 Parameters Common] ChannelIndex 12	0
+[Sequential Group 1 Parameters Common] ChannelIndex 13	0
+[Sequential Group 1 Parameters Common] ChannelIndex 14	0
+[Sequential Group 1 Parameters Common] ChannelIndex 15	0
+[Sequential Group 1 Parameters Common] Sequential Enable	1
+[Sequential Group 1 Parameters Common] Sequential NumberOfChannel	1
+[Sequential Group 10 Parameters Common] ChannelIndex  0	0
+[Sequential Group 10 Parameters Common] ChannelIndex  1	0
+[Sequential Group 10 Parameters Common] ChannelIndex  2	0
+[Sequential Group 10 Parameters Common] ChannelIndex  3	0
+[Sequential Group 10 Parameters Common] ChannelIndex  4	0
+[Sequential Group 10 Parameters Common] ChannelIndex  5	0
+[Sequential Group 10 Parameters Common] ChannelIndex  6	0
+[Sequential Group 10 Parameters Common] ChannelIndex  7	0
+[Sequential Group 10 Parameters Common] ChannelIndex  8	0
+[Sequential Group 10 Parameters Common] ChannelIndex  9	0
+[Sequential Group 10 Parameters Common] ChannelIndex 10	0
+[Sequential Group 10 Parameters Common] ChannelIndex 11	0
+[Sequential Group 10 Parameters Common] ChannelIndex 12	0
+[Sequential Group 10 Parameters Common] ChannelIndex 13	0
+[Sequential Group 10 Parameters Common] ChannelIndex 14	0
+[Sequential Group 10 Parameters Common] ChannelIndex 15	0
+[Sequential Group 10 Parameters Common] Sequential Enable	0
+[Sequential Group 10 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 11 Parameters Common] ChannelIndex  0	0
+[Sequential Group 11 Parameters Common] ChannelIndex  1	0
+[Sequential Group 11 Parameters Common] ChannelIndex  2	0
+[Sequential Group 11 Parameters Common] ChannelIndex  3	0
+[Sequential Group 11 Parameters Common] ChannelIndex  4	0
+[Sequential Group 11 Parameters Common] ChannelIndex  5	0
+[Sequential Group 11 Parameters Common] ChannelIndex  6	0
+[Sequential Group 11 Parameters Common] ChannelIndex  7	0
+[Sequential Group 11 Parameters Common] ChannelIndex  8	0
+[Sequential Group 11 Parameters Common] ChannelIndex  9	0
+[Sequential Group 11 Parameters Common] ChannelIndex 10	0
+[Sequential Group 11 Parameters Common] ChannelIndex 11	0
+[Sequential Group 11 Parameters Common] ChannelIndex 12	0
+[Sequential Group 11 Parameters Common] ChannelIndex 13	0
+[Sequential Group 11 Parameters Common] ChannelIndex 14	0
+[Sequential Group 11 Parameters Common] ChannelIndex 15	0
+[Sequential Group 11 Parameters Common] Sequential Enable	0
+[Sequential Group 11 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 12 Parameters Common] ChannelIndex  0	0
+[Sequential Group 12 Parameters Common] ChannelIndex  1	0
+[Sequential Group 12 Parameters Common] ChannelIndex  2	0
+[Sequential Group 12 Parameters Common] ChannelIndex  3	0
+[Sequential Group 12 Parameters Common] ChannelIndex  4	0
+[Sequential Group 12 Parameters Common] ChannelIndex  5	0
+[Sequential Group 12 Parameters Common] ChannelIndex  6	0
+[Sequential Group 12 Parameters Common] ChannelIndex  7	0
+[Sequential Group 12 Parameters Common] ChannelIndex  8	0
+[Sequential Group 12 Parameters Common] ChannelIndex  9	0
+[Sequential Group 12 Parameters Common] ChannelIndex 10	0
+[Sequential Group 12 Parameters Common] ChannelIndex 11	0
+[Sequential Group 12 Parameters Common] ChannelIndex 12	0
+[Sequential Group 12 Parameters Common] ChannelIndex 13	0
+[Sequential Group 12 Parameters Common] ChannelIndex 14	0
+[Sequential Group 12 Parameters Common] ChannelIndex 15	0
+[Sequential Group 12 Parameters Common] Sequential Enable	0
+[Sequential Group 12 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 13 Parameters Common] ChannelIndex  0	0
+[Sequential Group 13 Parameters Common] ChannelIndex  1	0
+[Sequential Group 13 Parameters Common] ChannelIndex  2	0
+[Sequential Group 13 Parameters Common] ChannelIndex  3	0
+[Sequential Group 13 Parameters Common] ChannelIndex  4	0
+[Sequential Group 13 Parameters Common] ChannelIndex  5	0
+[Sequential Group 13 Parameters Common] ChannelIndex  6	0
+[Sequential Group 13 Parameters Common] ChannelIndex  7	0
+[Sequential Group 13 Parameters Common] ChannelIndex  8	0
+[Sequential Group 13 Parameters Common] ChannelIndex  9	0
+[Sequential Group 13 Parameters Common] ChannelIndex 10	0
+[Sequential Group 13 Parameters Common] ChannelIndex 11	0
+[Sequential Group 13 Parameters Common] ChannelIndex 12	0
+[Sequential Group 13 Parameters Common] ChannelIndex 13	0
+[Sequential Group 13 Parameters Common] ChannelIndex 14	0
+[Sequential Group 13 Parameters Common] ChannelIndex 15	0
+[Sequential Group 13 Parameters Common] Sequential Enable	0
+[Sequential Group 13 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 14 Parameters Common] ChannelIndex  0	0
+[Sequential Group 14 Parameters Common] ChannelIndex  1	0
+[Sequential Group 14 Parameters Common] ChannelIndex  2	0
+[Sequential Group 14 Parameters Common] ChannelIndex  3	0
+[Sequential Group 14 Parameters Common] ChannelIndex  4	0
+[Sequential Group 14 Parameters Common] ChannelIndex  5	0
+[Sequential Group 14 Parameters Common] ChannelIndex  6	0
+[Sequential Group 14 Parameters Common] ChannelIndex  7	0
+[Sequential Group 14 Parameters Common] ChannelIndex  8	0
+[Sequential Group 14 Parameters Common] ChannelIndex  9	0
+[Sequential Group 14 Parameters Common] ChannelIndex 10	0
+[Sequential Group 14 Parameters Common] ChannelIndex 11	0
+[Sequential Group 14 Parameters Common] ChannelIndex 12	0
+[Sequential Group 14 Parameters Common] ChannelIndex 13	0
+[Sequential Group 14 Parameters Common] ChannelIndex 14	0
+[Sequential Group 14 Parameters Common] ChannelIndex 15	0
+[Sequential Group 14 Parameters Common] Sequential Enable	0
+[Sequential Group 14 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 15 Parameters Common] ChannelIndex  0	0
+[Sequential Group 15 Parameters Common] ChannelIndex  1	0
+[Sequential Group 15 Parameters Common] ChannelIndex  2	0
+[Sequential Group 15 Parameters Common] ChannelIndex  3	0
+[Sequential Group 15 Parameters Common] ChannelIndex  4	0
+[Sequential Group 15 Parameters Common] ChannelIndex  5	0
+[Sequential Group 15 Parameters Common] ChannelIndex  6	0
+[Sequential Group 15 Parameters Common] ChannelIndex  7	0
+[Sequential Group 15 Parameters Common] ChannelIndex  8	0
+[Sequential Group 15 Parameters Common] ChannelIndex  9	0
+[Sequential Group 15 Parameters Common] ChannelIndex 10	0
+[Sequential Group 15 Parameters Common] ChannelIndex 11	0
+[Sequential Group 15 Parameters Common] ChannelIndex 12	0
+[Sequential Group 15 Parameters Common] ChannelIndex 13	0
+[Sequential Group 15 Parameters Common] ChannelIndex 14	0
+[Sequential Group 15 Parameters Common] ChannelIndex 15	0
+[Sequential Group 15 Parameters Common] Sequential Enable	0
+[Sequential Group 15 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 16 Parameters Common] ChannelIndex  0	0
+[Sequential Group 16 Parameters Common] ChannelIndex  1	0
+[Sequential Group 16 Parameters Common] ChannelIndex  2	0
+[Sequential Group 16 Parameters Common] ChannelIndex  3	0
+[Sequential Group 16 Parameters Common] ChannelIndex  4	0
+[Sequential Group 16 Parameters Common] ChannelIndex  5	0
+[Sequential Group 16 Parameters Common] ChannelIndex  6	0
+[Sequential Group 16 Parameters Common] ChannelIndex  7	0
+[Sequential Group 16 Parameters Common] ChannelIndex  8	0
+[Sequential Group 16 Parameters Common] ChannelIndex  9	0
+[Sequential Group 16 Parameters Common] ChannelIndex 10	0
+[Sequential Group 16 Parameters Common] ChannelIndex 11	0
+[Sequential Group 16 Parameters Common] ChannelIndex 12	0
+[Sequential Group 16 Parameters Common] ChannelIndex 13	0
+[Sequential Group 16 Parameters Common] ChannelIndex 14	0
+[Sequential Group 16 Parameters Common] ChannelIndex 15	0
+[Sequential Group 16 Parameters Common] Sequential Enable	0
+[Sequential Group 16 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 17 Parameters Common] ChannelIndex  0	0
+[Sequential Group 17 Parameters Common] ChannelIndex  1	0
+[Sequential Group 17 Parameters Common] ChannelIndex  2	0
+[Sequential Group 17 Parameters Common] ChannelIndex  3	0
+[Sequential Group 17 Parameters Common] ChannelIndex  4	0
+[Sequential Group 17 Parameters Common] ChannelIndex  5	0
+[Sequential Group 17 Parameters Common] ChannelIndex  6	0
+[Sequential Group 17 Parameters Common] ChannelIndex  7	0
+[Sequential Group 17 Parameters Common] ChannelIndex  8	0
+[Sequential Group 17 Parameters Common] ChannelIndex  9	0
+[Sequential Group 17 Parameters Common] ChannelIndex 10	0
+[Sequential Group 17 Parameters Common] ChannelIndex 11	0
+[Sequential Group 17 Parameters Common] ChannelIndex 12	0
+[Sequential Group 17 Parameters Common] ChannelIndex 13	0
+[Sequential Group 17 Parameters Common] ChannelIndex 14	0
+[Sequential Group 17 Parameters Common] ChannelIndex 15	0
+[Sequential Group 17 Parameters Common] Sequential Enable	0
+[Sequential Group 17 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 18 Parameters Common] ChannelIndex  0	0
+[Sequential Group 18 Parameters Common] ChannelIndex  1	0
+[Sequential Group 18 Parameters Common] ChannelIndex  2	0
+[Sequential Group 18 Parameters Common] ChannelIndex  3	0
+[Sequential Group 18 Parameters Common] ChannelIndex  4	0
+[Sequential Group 18 Parameters Common] ChannelIndex  5	0
+[Sequential Group 18 Parameters Common] ChannelIndex  6	0
+[Sequential Group 18 Parameters Common] ChannelIndex  7	0
+[Sequential Group 18 Parameters Common] ChannelIndex  8	0
+[Sequential Group 18 Parameters Common] ChannelIndex  9	0
+[Sequential Group 18 Parameters Common] ChannelIndex 10	0
+[Sequential Group 18 Parameters Common] ChannelIndex 11	0
+[Sequential Group 18 Parameters Common] ChannelIndex 12	0
+[Sequential Group 18 Parameters Common] ChannelIndex 13	0
+[Sequential Group 18 Parameters Common] ChannelIndex 14	0
+[Sequential Group 18 Parameters Common] ChannelIndex 15	0
+[Sequential Group 18 Parameters Common] Sequential Enable	0
+[Sequential Group 18 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 19 Parameters Common] ChannelIndex  0	0
+[Sequential Group 19 Parameters Common] ChannelIndex  1	0
+[Sequential Group 19 Parameters Common] ChannelIndex  2	0
+[Sequential Group 19 Parameters Common] ChannelIndex  3	0
+[Sequential Group 19 Parameters Common] ChannelIndex  4	0
+[Sequential Group 19 Parameters Common] ChannelIndex  5	0
+[Sequential Group 19 Parameters Common] ChannelIndex  6	0
+[Sequential Group 19 Parameters Common] ChannelIndex  7	0
+[Sequential Group 19 Parameters Common] ChannelIndex  8	0
+[Sequential Group 19 Parameters Common] ChannelIndex  9	0
+[Sequential Group 19 Parameters Common] ChannelIndex 10	0
+[Sequential Group 19 Parameters Common] ChannelIndex 11	0
+[Sequential Group 19 Parameters Common] ChannelIndex 12	0
+[Sequential Group 19 Parameters Common] ChannelIndex 13	0
+[Sequential Group 19 Parameters Common] ChannelIndex 14	0
+[Sequential Group 19 Parameters Common] ChannelIndex 15	0
+[Sequential Group 19 Parameters Common] Sequential Enable	0
+[Sequential Group 19 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 2 Parameters Common] ChannelIndex  0	2
+[Sequential Group 2 Parameters Common] ChannelIndex  1	0
+[Sequential Group 2 Parameters Common] ChannelIndex  2	0
+[Sequential Group 2 Parameters Common] ChannelIndex  3	0
+[Sequential Group 2 Parameters Common] ChannelIndex  4	0
+[Sequential Group 2 Parameters Common] ChannelIndex  5	0
+[Sequential Group 2 Parameters Common] ChannelIndex  6	0
+[Sequential Group 2 Parameters Common] ChannelIndex  7	0
+[Sequential Group 2 Parameters Common] ChannelIndex  8	0
+[Sequential Group 2 Parameters Common] ChannelIndex  9	0
+[Sequential Group 2 Parameters Common] ChannelIndex 10	0
+[Sequential Group 2 Parameters Common] ChannelIndex 11	0
+[Sequential Group 2 Parameters Common] ChannelIndex 12	0
+[Sequential Group 2 Parameters Common] ChannelIndex 13	0
+[Sequential Group 2 Parameters Common] ChannelIndex 14	0
+[Sequential Group 2 Parameters Common] ChannelIndex 15	0
+[Sequential Group 2 Parameters Common] Sequential Enable	1
+[Sequential Group 2 Parameters Common] Sequential NumberOfChannel	1
+[Sequential Group 20 Parameters Common] ChannelIndex  0	0
+[Sequential Group 20 Parameters Common] ChannelIndex  1	0
+[Sequential Group 20 Parameters Common] ChannelIndex  2	0
+[Sequential Group 20 Parameters Common] ChannelIndex  3	0
+[Sequential Group 20 Parameters Common] ChannelIndex  4	0
+[Sequential Group 20 Parameters Common] ChannelIndex  5	0
+[Sequential Group 20 Parameters Common] ChannelIndex  6	0
+[Sequential Group 20 Parameters Common] ChannelIndex  7	0
+[Sequential Group 20 Parameters Common] ChannelIndex  8	0
+[Sequential Group 20 Parameters Common] ChannelIndex  9	0
+[Sequential Group 20 Parameters Common] ChannelIndex 10	0
+[Sequential Group 20 Parameters Common] ChannelIndex 11	0
+[Sequential Group 20 Parameters Common] ChannelIndex 12	0
+[Sequential Group 20 Parameters Common] ChannelIndex 13	0
+[Sequential Group 20 Parameters Common] ChannelIndex 14	0
+[Sequential Group 20 Parameters Common] ChannelIndex 15	0
+[Sequential Group 20 Parameters Common] Sequential Enable	0
+[Sequential Group 20 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 21 Parameters Common] ChannelIndex  0	0
+[Sequential Group 21 Parameters Common] ChannelIndex  1	0
+[Sequential Group 21 Parameters Common] ChannelIndex  2	0
+[Sequential Group 21 Parameters Common] ChannelIndex  3	0
+[Sequential Group 21 Parameters Common] ChannelIndex  4	0
+[Sequential Group 21 Parameters Common] ChannelIndex  5	0
+[Sequential Group 21 Parameters Common] ChannelIndex  6	0
+[Sequential Group 21 Parameters Common] ChannelIndex  7	0
+[Sequential Group 21 Parameters Common] ChannelIndex  8	0
+[Sequential Group 21 Parameters Common] ChannelIndex  9	0
+[Sequential Group 21 Parameters Common] ChannelIndex 10	0
+[Sequential Group 21 Parameters Common] ChannelIndex 11	0
+[Sequential Group 21 Parameters Common] ChannelIndex 12	0
+[Sequential Group 21 Parameters Common] ChannelIndex 13	0
+[Sequential Group 21 Parameters Common] ChannelIndex 14	0
+[Sequential Group 21 Parameters Common] ChannelIndex 15	0
+[Sequential Group 21 Parameters Common] Sequential Enable	0
+[Sequential Group 21 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 22 Parameters Common] ChannelIndex  0	0
+[Sequential Group 22 Parameters Common] ChannelIndex  1	0
+[Sequential Group 22 Parameters Common] ChannelIndex  2	0
+[Sequential Group 22 Parameters Common] ChannelIndex  3	0
+[Sequential Group 22 Parameters Common] ChannelIndex  4	0
+[Sequential Group 22 Parameters Common] ChannelIndex  5	0
+[Sequential Group 22 Parameters Common] ChannelIndex  6	0
+[Sequential Group 22 Parameters Common] ChannelIndex  7	0
+[Sequential Group 22 Parameters Common] ChannelIndex  8	0
+[Sequential Group 22 Parameters Common] ChannelIndex  9	0
+[Sequential Group 22 Parameters Common] ChannelIndex 10	0
+[Sequential Group 22 Parameters Common] ChannelIndex 11	0
+[Sequential Group 22 Parameters Common] ChannelIndex 12	0
+[Sequential Group 22 Parameters Common] ChannelIndex 13	0
+[Sequential Group 22 Parameters Common] ChannelIndex 14	0
+[Sequential Group 22 Parameters Common] ChannelIndex 15	0
+[Sequential Group 22 Parameters Common] Sequential Enable	0
+[Sequential Group 22 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 23 Parameters Common] ChannelIndex  0	0
+[Sequential Group 23 Parameters Common] ChannelIndex  1	0
+[Sequential Group 23 Parameters Common] ChannelIndex  2	0
+[Sequential Group 23 Parameters Common] ChannelIndex  3	0
+[Sequential Group 23 Parameters Common] ChannelIndex  4	0
+[Sequential Group 23 Parameters Common] ChannelIndex  5	0
+[Sequential Group 23 Parameters Common] ChannelIndex  6	0
+[Sequential Group 23 Parameters Common] ChannelIndex  7	0
+[Sequential Group 23 Parameters Common] ChannelIndex  8	0
+[Sequential Group 23 Parameters Common] ChannelIndex  9	0
+[Sequential Group 23 Parameters Common] ChannelIndex 10	0
+[Sequential Group 23 Parameters Common] ChannelIndex 11	0
+[Sequential Group 23 Parameters Common] ChannelIndex 12	0
+[Sequential Group 23 Parameters Common] ChannelIndex 13	0
+[Sequential Group 23 Parameters Common] ChannelIndex 14	0
+[Sequential Group 23 Parameters Common] ChannelIndex 15	0
+[Sequential Group 23 Parameters Common] Sequential Enable	0
+[Sequential Group 23 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 24 Parameters Common] ChannelIndex  0	0
+[Sequential Group 24 Parameters Common] ChannelIndex  1	0
+[Sequential Group 24 Parameters Common] ChannelIndex  2	0
+[Sequential Group 24 Parameters Common] ChannelIndex  3	0
+[Sequential Group 24 Parameters Common] ChannelIndex  4	0
+[Sequential Group 24 Parameters Common] ChannelIndex  5	0
+[Sequential Group 24 Parameters Common] ChannelIndex  6	0
+[Sequential Group 24 Parameters Common] ChannelIndex  7	0
+[Sequential Group 24 Parameters Common] ChannelIndex  8	0
+[Sequential Group 24 Parameters Common] ChannelIndex  9	0
+[Sequential Group 24 Parameters Common] ChannelIndex 10	0
+[Sequential Group 24 Parameters Common] ChannelIndex 11	0
+[Sequential Group 24 Parameters Common] ChannelIndex 12	0
+[Sequential Group 24 Parameters Common] ChannelIndex 13	0
+[Sequential Group 24 Parameters Common] ChannelIndex 14	0
+[Sequential Group 24 Parameters Common] ChannelIndex 15	0
+[Sequential Group 24 Parameters Common] Sequential Enable	0
+[Sequential Group 24 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 25 Parameters Common] ChannelIndex  0	0
+[Sequential Group 25 Parameters Common] ChannelIndex  1	0
+[Sequential Group 25 Parameters Common] ChannelIndex  2	0
+[Sequential Group 25 Parameters Common] ChannelIndex  3	0
+[Sequential Group 25 Parameters Common] ChannelIndex  4	0
+[Sequential Group 25 Parameters Common] ChannelIndex  5	0
+[Sequential Group 25 Parameters Common] ChannelIndex  6	0
+[Sequential Group 25 Parameters Common] ChannelIndex  7	0
+[Sequential Group 25 Parameters Common] ChannelIndex  8	0
+[Sequential Group 25 Parameters Common] ChannelIndex  9	0
+[Sequential Group 25 Parameters Common] ChannelIndex 10	0
+[Sequential Group 25 Parameters Common] ChannelIndex 11	0
+[Sequential Group 25 Parameters Common] ChannelIndex 12	0
+[Sequential Group 25 Parameters Common] ChannelIndex 13	0
+[Sequential Group 25 Parameters Common] ChannelIndex 14	0
+[Sequential Group 25 Parameters Common] ChannelIndex 15	0
+[Sequential Group 25 Parameters Common] Sequential Enable	0
+[Sequential Group 25 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 26 Parameters Common] ChannelIndex  0	0
+[Sequential Group 26 Parameters Common] ChannelIndex  1	0
+[Sequential Group 26 Parameters Common] ChannelIndex  2	0
+[Sequential Group 26 Parameters Common] ChannelIndex  3	0
+[Sequential Group 26 Parameters Common] ChannelIndex  4	0
+[Sequential Group 26 Parameters Common] ChannelIndex  5	0
+[Sequential Group 26 Parameters Common] ChannelIndex  6	0
+[Sequential Group 26 Parameters Common] ChannelIndex  7	0
+[Sequential Group 26 Parameters Common] ChannelIndex  8	0
+[Sequential Group 26 Parameters Common] ChannelIndex  9	0
+[Sequential Group 26 Parameters Common] ChannelIndex 10	0
+[Sequential Group 26 Parameters Common] ChannelIndex 11	0
+[Sequential Group 26 Parameters Common] ChannelIndex 12	0
+[Sequential Group 26 Parameters Common] ChannelIndex 13	0
+[Sequential Group 26 Parameters Common] ChannelIndex 14	0
+[Sequential Group 26 Parameters Common] ChannelIndex 15	0
+[Sequential Group 26 Parameters Common] Sequential Enable	0
+[Sequential Group 26 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 27 Parameters Common] ChannelIndex  0	0
+[Sequential Group 27 Parameters Common] ChannelIndex  1	0
+[Sequential Group 27 Parameters Common] ChannelIndex  2	0
+[Sequential Group 27 Parameters Common] ChannelIndex  3	0
+[Sequential Group 27 Parameters Common] ChannelIndex  4	0
+[Sequential Group 27 Parameters Common] ChannelIndex  5	0
+[Sequential Group 27 Parameters Common] ChannelIndex  6	0
+[Sequential Group 27 Parameters Common] ChannelIndex  7	0
+[Sequential Group 27 Parameters Common] ChannelIndex  8	0
+[Sequential Group 27 Parameters Common] ChannelIndex  9	0
+[Sequential Group 27 Parameters Common] ChannelIndex 10	0
+[Sequential Group 27 Parameters Common] ChannelIndex 11	0
+[Sequential Group 27 Parameters Common] ChannelIndex 12	0
+[Sequential Group 27 Parameters Common] ChannelIndex 13	0
+[Sequential Group 27 Parameters Common] ChannelIndex 14	0
+[Sequential Group 27 Parameters Common] ChannelIndex 15	0
+[Sequential Group 27 Parameters Common] Sequential Enable	0
+[Sequential Group 27 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 28 Parameters Common] ChannelIndex  0	0
+[Sequential Group 28 Parameters Common] ChannelIndex  1	0
+[Sequential Group 28 Parameters Common] ChannelIndex  2	0
+[Sequential Group 28 Parameters Common] ChannelIndex  3	0
+[Sequential Group 28 Parameters Common] ChannelIndex  4	0
+[Sequential Group 28 Parameters Common] ChannelIndex  5	0
+[Sequential Group 28 Parameters Common] ChannelIndex  6	0
+[Sequential Group 28 Parameters Common] ChannelIndex  7	0
+[Sequential Group 28 Parameters Common] ChannelIndex  8	0
+[Sequential Group 28 Parameters Common] ChannelIndex  9	0
+[Sequential Group 28 Parameters Common] ChannelIndex 10	0
+[Sequential Group 28 Parameters Common] ChannelIndex 11	0
+[Sequential Group 28 Parameters Common] ChannelIndex 12	0
+[Sequential Group 28 Parameters Common] ChannelIndex 13	0
+[Sequential Group 28 Parameters Common] ChannelIndex 14	0
+[Sequential Group 28 Parameters Common] ChannelIndex 15	0
+[Sequential Group 28 Parameters Common] Sequential Enable	0
+[Sequential Group 28 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 29 Parameters Common] ChannelIndex  0	0
+[Sequential Group 29 Parameters Common] ChannelIndex  1	0
+[Sequential Group 29 Parameters Common] ChannelIndex  2	0
+[Sequential Group 29 Parameters Common] ChannelIndex  3	0
+[Sequential Group 29 Parameters Common] ChannelIndex  4	0
+[Sequential Group 29 Parameters Common] ChannelIndex  5	0
+[Sequential Group 29 Parameters Common] ChannelIndex  6	0
+[Sequential Group 29 Parameters Common] ChannelIndex  7	0
+[Sequential Group 29 Parameters Common] ChannelIndex  8	0
+[Sequential Group 29 Parameters Common] ChannelIndex  9	0
+[Sequential Group 29 Parameters Common] ChannelIndex 10	0
+[Sequential Group 29 Parameters Common] ChannelIndex 11	0
+[Sequential Group 29 Parameters Common] ChannelIndex 12	0
+[Sequential Group 29 Parameters Common] ChannelIndex 13	0
+[Sequential Group 29 Parameters Common] ChannelIndex 14	0
+[Sequential Group 29 Parameters Common] ChannelIndex 15	0
+[Sequential Group 29 Parameters Common] Sequential Enable	0
+[Sequential Group 29 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 3 Parameters Common] ChannelIndex  0	3
+[Sequential Group 3 Parameters Common] ChannelIndex  1	0
+[Sequential Group 3 Parameters Common] ChannelIndex  2	0
+[Sequential Group 3 Parameters Common] ChannelIndex  3	0
+[Sequential Group 3 Parameters Common] ChannelIndex  4	0
+[Sequential Group 3 Parameters Common] ChannelIndex  5	0
+[Sequential Group 3 Parameters Common] ChannelIndex  6	0
+[Sequential Group 3 Parameters Common] ChannelIndex  7	0
+[Sequential Group 3 Parameters Common] ChannelIndex  8	0
+[Sequential Group 3 Parameters Common] ChannelIndex  9	0
+[Sequential Group 3 Parameters Common] ChannelIndex 10	0
+[Sequential Group 3 Parameters Common] ChannelIndex 11	0
+[Sequential Group 3 Parameters Common] ChannelIndex 12	0
+[Sequential Group 3 Parameters Common] ChannelIndex 13	0
+[Sequential Group 3 Parameters Common] ChannelIndex 14	0
+[Sequential Group 3 Parameters Common] ChannelIndex 15	0
+[Sequential Group 3 Parameters Common] Sequential Enable	1
+[Sequential Group 3 Parameters Common] Sequential NumberOfChannel	1
+[Sequential Group 30 Parameters Common] ChannelIndex  0	0
+[Sequential Group 30 Parameters Common] ChannelIndex  1	0
+[Sequential Group 30 Parameters Common] ChannelIndex  2	0
+[Sequential Group 30 Parameters Common] ChannelIndex  3	0
+[Sequential Group 30 Parameters Common] ChannelIndex  4	0
+[Sequential Group 30 Parameters Common] ChannelIndex  5	0
+[Sequential Group 30 Parameters Common] ChannelIndex  6	0
+[Sequential Group 30 Parameters Common] ChannelIndex  7	0
+[Sequential Group 30 Parameters Common] ChannelIndex  8	0
+[Sequential Group 30 Parameters Common] ChannelIndex  9	0
+[Sequential Group 30 Parameters Common] ChannelIndex 10	0
+[Sequential Group 30 Parameters Common] ChannelIndex 11	0
+[Sequential Group 30 Parameters Common] ChannelIndex 12	0
+[Sequential Group 30 Parameters Common] ChannelIndex 13	0
+[Sequential Group 30 Parameters Common] ChannelIndex 14	0
+[Sequential Group 30 Parameters Common] ChannelIndex 15	0
+[Sequential Group 30 Parameters Common] Sequential Enable	0
+[Sequential Group 30 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 31 Parameters Common] ChannelIndex  0	0
+[Sequential Group 31 Parameters Common] ChannelIndex  1	0
+[Sequential Group 31 Parameters Common] ChannelIndex  2	0
+[Sequential Group 31 Parameters Common] ChannelIndex  3	0
+[Sequential Group 31 Parameters Common] ChannelIndex  4	0
+[Sequential Group 31 Parameters Common] ChannelIndex  5	0
+[Sequential Group 31 Parameters Common] ChannelIndex  6	0
+[Sequential Group 31 Parameters Common] ChannelIndex  7	0
+[Sequential Group 31 Parameters Common] ChannelIndex  8	0
+[Sequential Group 31 Parameters Common] ChannelIndex  9	0
+[Sequential Group 31 Parameters Common] ChannelIndex 10	0
+[Sequential Group 31 Parameters Common] ChannelIndex 11	0
+[Sequential Group 31 Parameters Common] ChannelIndex 12	0
+[Sequential Group 31 Parameters Common] ChannelIndex 13	0
+[Sequential Group 31 Parameters Common] ChannelIndex 14	0
+[Sequential Group 31 Parameters Common] ChannelIndex 15	0
+[Sequential Group 31 Parameters Common] Sequential Enable	0
+[Sequential Group 31 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 4 Parameters Common] ChannelIndex  0	0
+[Sequential Group 4 Parameters Common] ChannelIndex  1	0
+[Sequential Group 4 Parameters Common] ChannelIndex  2	0
+[Sequential Group 4 Parameters Common] ChannelIndex  3	0
+[Sequential Group 4 Parameters Common] ChannelIndex  4	0
+[Sequential Group 4 Parameters Common] ChannelIndex  5	0
+[Sequential Group 4 Parameters Common] ChannelIndex  6	0
+[Sequential Group 4 Parameters Common] ChannelIndex  7	0
+[Sequential Group 4 Parameters Common] ChannelIndex  8	0
+[Sequential Group 4 Parameters Common] ChannelIndex  9	0
+[Sequential Group 4 Parameters Common] ChannelIndex 10	0
+[Sequential Group 4 Parameters Common] ChannelIndex 11	0
+[Sequential Group 4 Parameters Common] ChannelIndex 12	0
+[Sequential Group 4 Parameters Common] ChannelIndex 13	0
+[Sequential Group 4 Parameters Common] ChannelIndex 14	0
+[Sequential Group 4 Parameters Common] ChannelIndex 15	0
+[Sequential Group 4 Parameters Common] Sequential Enable	0
+[Sequential Group 4 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 5 Parameters Common] ChannelIndex  0	0
+[Sequential Group 5 Parameters Common] ChannelIndex  1	0
+[Sequential Group 5 Parameters Common] ChannelIndex  2	0
+[Sequential Group 5 Parameters Common] ChannelIndex  3	0
+[Sequential Group 5 Parameters Common] ChannelIndex  4	0
+[Sequential Group 5 Parameters Common] ChannelIndex  5	0
+[Sequential Group 5 Parameters Common] ChannelIndex  6	0
+[Sequential Group 5 Parameters Common] ChannelIndex  7	0
+[Sequential Group 5 Parameters Common] ChannelIndex  8	0
+[Sequential Group 5 Parameters Common] ChannelIndex  9	0
+[Sequential Group 5 Parameters Common] ChannelIndex 10	0
+[Sequential Group 5 Parameters Common] ChannelIndex 11	0
+[Sequential Group 5 Parameters Common] ChannelIndex 12	0
+[Sequential Group 5 Parameters Common] ChannelIndex 13	0
+[Sequential Group 5 Parameters Common] ChannelIndex 14	0
+[Sequential Group 5 Parameters Common] ChannelIndex 15	0
+[Sequential Group 5 Parameters Common] Sequential Enable	0
+[Sequential Group 5 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 6 Parameters Common] ChannelIndex  0	0
+[Sequential Group 6 Parameters Common] ChannelIndex  1	0
+[Sequential Group 6 Parameters Common] ChannelIndex  2	0
+[Sequential Group 6 Parameters Common] ChannelIndex  3	0
+[Sequential Group 6 Parameters Common] ChannelIndex  4	0
+[Sequential Group 6 Parameters Common] ChannelIndex  5	0
+[Sequential Group 6 Parameters Common] ChannelIndex  6	0
+[Sequential Group 6 Parameters Common] ChannelIndex  7	0
+[Sequential Group 6 Parameters Common] ChannelIndex  8	0
+[Sequential Group 6 Parameters Common] ChannelIndex  9	0
+[Sequential Group 6 Parameters Common] ChannelIndex 10	0
+[Sequential Group 6 Parameters Common] ChannelIndex 11	0
+[Sequential Group 6 Parameters Common] ChannelIndex 12	0
+[Sequential Group 6 Parameters Common] ChannelIndex 13	0
+[Sequential Group 6 Parameters Common] ChannelIndex 14	0
+[Sequential Group 6 Parameters Common] ChannelIndex 15	0
+[Sequential Group 6 Parameters Common] Sequential Enable	0
+[Sequential Group 6 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 7 Parameters Common] ChannelIndex  0	0
+[Sequential Group 7 Parameters Common] ChannelIndex  1	0
+[Sequential Group 7 Parameters Common] ChannelIndex  2	0
+[Sequential Group 7 Parameters Common] ChannelIndex  3	0
+[Sequential Group 7 Parameters Common] ChannelIndex  4	0
+[Sequential Group 7 Parameters Common] ChannelIndex  5	0
+[Sequential Group 7 Parameters Common] ChannelIndex  6	0
+[Sequential Group 7 Parameters Common] ChannelIndex  7	0
+[Sequential Group 7 Parameters Common] ChannelIndex  8	0
+[Sequential Group 7 Parameters Common] ChannelIndex  9	0
+[Sequential Group 7 Parameters Common] ChannelIndex 10	0
+[Sequential Group 7 Parameters Common] ChannelIndex 11	0
+[Sequential Group 7 Parameters Common] ChannelIndex 12	0
+[Sequential Group 7 Parameters Common] ChannelIndex 13	0
+[Sequential Group 7 Parameters Common] ChannelIndex 14	0
+[Sequential Group 7 Parameters Common] ChannelIndex 15	0
+[Sequential Group 7 Parameters Common] Sequential Enable	0
+[Sequential Group 7 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 8 Parameters Common] ChannelIndex  0	0
+[Sequential Group 8 Parameters Common] ChannelIndex  1	0
+[Sequential Group 8 Parameters Common] ChannelIndex  2	0
+[Sequential Group 8 Parameters Common] ChannelIndex  3	0
+[Sequential Group 8 Parameters Common] ChannelIndex  4	0
+[Sequential Group 8 Parameters Common] ChannelIndex  5	0
+[Sequential Group 8 Parameters Common] ChannelIndex  6	0
+[Sequential Group 8 Parameters Common] ChannelIndex  7	0
+[Sequential Group 8 Parameters Common] ChannelIndex  8	0
+[Sequential Group 8 Parameters Common] ChannelIndex  9	0
+[Sequential Group 8 Parameters Common] ChannelIndex 10	0
+[Sequential Group 8 Parameters Common] ChannelIndex 11	0
+[Sequential Group 8 Parameters Common] ChannelIndex 12	0
+[Sequential Group 8 Parameters Common] ChannelIndex 13	0
+[Sequential Group 8 Parameters Common] ChannelIndex 14	0
+[Sequential Group 8 Parameters Common] ChannelIndex 15	0
+[Sequential Group 8 Parameters Common] Sequential Enable	0
+[Sequential Group 8 Parameters Common] Sequential NumberOfChannel	0
+[Sequential Group 9 Parameters Common] ChannelIndex  0	0
+[Sequential Group 9 Parameters Common] ChannelIndex  1	0
+[Sequential Group 9 Parameters Common] ChannelIndex  2	0
+[Sequential Group 9 Parameters Common] ChannelIndex  3	0
+[Sequential Group 9 Parameters Common] ChannelIndex  4	0
+[Sequential Group 9 Parameters Common] ChannelIndex  5	0
+[Sequential Group 9 Parameters Common] ChannelIndex  6	0
+[Sequential Group 9 Parameters Common] ChannelIndex  7	0
+[Sequential Group 9 Parameters Common] ChannelIndex  8	0
+[Sequential Group 9 Parameters Common] ChannelIndex  9	0
+[Sequential Group 9 Parameters Common] ChannelIndex 10	0
+[Sequential Group 9 Parameters Common] ChannelIndex 11	0
+[Sequential Group 9 Parameters Common] ChannelIndex 12	0
+[Sequential Group 9 Parameters Common] ChannelIndex 13	0
+[Sequential Group 9 Parameters Common] ChannelIndex 14	0
+[Sequential Group 9 Parameters Common] ChannelIndex 15	0
+[Sequential Group 9 Parameters Common] Sequential Enable	0
+[Sequential Group 9 Parameters Common] Sequential NumberOfChannel	0
+[SuperResolution_Info] NoiseReduce_OnOff	0
+[SuperResolution_Info] Scan_Counts	20
+[SuperResolution_Info] Strength	5.0
+[SuperResolution_Info] SuperResolution_Mode	0
+[SuperResolution_Info] SuperResolution_OnOff	0
+[Version Info] FileVersion	1.2.6.0
+[Version Info] SystemName	FLUOVIEW FV1000
+[Version Info] SystemVersion	4.2.4.5
+header	ROI Parameter
