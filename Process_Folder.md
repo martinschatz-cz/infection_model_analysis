@@ -31,6 +31,10 @@ Running it with *Plugins > Macros > Run…* instead would ignore the parameters 
 ## Inputs / outputs
 
 **Input:** any number of 3-slice stacks under `input`, named `<base>-0001/-0002/-0003` per slice, with names free of extra dots.
+In this project the input files are **`.tif`** working copies exported from Olympus `.oib` originals (the `.oib` is kept as the raw
+record). With the default `suffix = .tif` only the TIFFs are opened, which is the intended behaviour — but keep the `.oib` files in a
+separate read-only folder, otherwise a future change of the suffix risks processing the same image twice from two files. See
+[idea.md §2a](./idea.md).
 
 **Outputs, per image:**
 

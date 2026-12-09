@@ -29,3 +29,11 @@ The two design documents were cross-checked against each other and against
 which rule wins — is in [idea.md §10](./idea.md). Note also that the 3-slice convention the
 macros rely on does **not** match the real 4-channel files (see
 [idea.md §2](./idea.md)); the macros are deliberately left unchanged until that is decided.
+
+## Data format
+
+The acquisitions are saved twice: the Olympus **`.oib`** (raw original, carries PMT voltage, laser
+transmittance, gain/offset) and a **`.tif`** working copy, which is what these macros open. The
+roles are not interchangeable — measure the TIFF, take provenance from the `.oib`, and verify the
+export is a lossless 16-bit copy before running a batch. Rationale and checklist:
+[idea.md §2a](./idea.md).

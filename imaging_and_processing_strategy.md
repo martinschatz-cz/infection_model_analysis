@@ -52,7 +52,9 @@ Acquire images of the following under the exact same settings:
 
 ## 3. Image Processing Pipeline
 
-**Golden Rule:** Never overwrite raw images (`.ome.tif`, `.nd2`, `.czi`, `.lif`, `.tif`). Keep raw files read-only and apply the exact same scripted pipeline to every image.
+**Golden Rule:** Never overwrite raw images (`.oib`, `.tif`). Keep raw files read-only and apply the exact same scripted pipeline to every image.
+
+> **The two formats are not equivalent.** In this project the analysis runs on **`.tif`** working copies while the Olympus **`.oib`** is saved alongside as the raw original. The `.oib` is the record of the *measurement* (PMT voltage, laser transmittance, gain/offset, sequential mode); a plain TIFF export usually drops those tags. So: verify the TIFF is a lossless 16-bit copy of its `.oib` (same bit depth, same min/max per channel) before measuring, and build the settings-equality check from the `.oib` — a TIFF-only check can "pass" having compared nothing. Prefer **OME-TIFF** as the export target. Details in [idea.md](./idea.md) §2a.
 
 ### Step 1: Metadata & Integrity Check
 * Verify bit depth, pixel size ($\mu\text{m/px}$), channel order, and exposure time are identical across all files.

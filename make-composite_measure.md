@@ -21,7 +21,10 @@ folder-walking wrapper. This file documents the analysis itself.
 
 ## Inputs / outputs
 
-**Input:** the currently selected image — a 3-slice stack (slice 1 nuclei, slice 2 green, slice 3 red).
+**Input:** the currently selected image — a 3-slice stack (slice 1 nuclei, slice 2 green, slice 3 red). In this project that stack is
+a **`.tif`** working copy exported from an Olympus `.oib` original; the macros never see the `.oib`, so nothing here can check that
+the export preserved the 12-bit values. Verify bit depth (16-bit unsigned) and min/max against the `.oib` before trusting the
+numbers — see [idea.md §2a](./idea.md).
 
 **Outputs:**
 

@@ -110,6 +110,9 @@ flowchart LR
 * **No error handling.** If the active image is not a 3-slice stack, or the slices are not named `-0001/-0002/-0003`, `Merge
   Channels...` fails with "Image not found" and the macro aborts.
 * **Nothing is saved.** The composite is display-only; close Fiji and it is gone.
-* **Hard dependency on naming.** All three macros in this repository rely on the `-000N` slice naming convention. Re-exporting the
-  data with a different convention breaks them.
+* **Hard dependency on naming.** All three macros in this repository rely on the `-000N` slice naming convention. That naming is
+  produced by the **importer/exporter**, not by the data itself: the files here are `.tif` working copies exported from Olympus
+  `.oib` originals, and a different importer (native TIFF open, another Fiji version) can produce `Channel=1`-style names instead,
+  which makes `Merge Channels...` fail with "Image not found". Confirm the convention once on the actual export workflow and keep
+  using it. Re-exporting the data with a different convention breaks all three macros.
 * **Typo in the file name** (`make-composit.ijm`, missing the final `e`) — kept as-is so existing workflows/shortcuts keep working.

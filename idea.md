@@ -14,7 +14,9 @@ for both — read §0 before anything else.
 
 Everything below is derived from the actual acquisition metadata in
 [`metadata.txt`](./metadata.txt) (an OME-style dump of the Olympus `.oib` file), not from
-assumptions. The methodological choices follow
+assumptions. **The analysis runs on `.tif` files; the `.oib` is written as well and is the
+raw original** — see §2a, which decides which file is authoritative and what the TIFF export
+can silently destroy. The methodological choices follow
 [**A biologist's guide to planning and performing quantitative bioimaging experiments**](https://www.bioimagingguide.org/)
 (Senft, Diaz-Rohrer *et al.*, *PLoS Biol* 21(6):e3002167, 2023 —
 [doi:10.1371/journal.pbio.3002167](https://doi.org/10.1371/journal.pbio.3002167)).
@@ -106,8 +108,11 @@ intensity per nucleus is the same in all three dilution groups A/B/C.
 > ([guide: *Common pitfalls in intensity measurements*](https://www.bioimagingguide.org/03_Image_analysis/Intensity.html)).
 > Since the data is already acquired, capture the metadata now and assert
 > `PMTVoltage`, `ExcitationOutPutLevel`, `ZoomValue` and `IntegrationCount` are identical
-> across all `.oib` dumps — if they differ, Phase 2 is impossible with this dataset and you
-> need to re-image, which is far cheaper to learn now than later.
+> across all files — if they differ, Phase 2 is impossible with this dataset and you
+> need to re-image, which is far cheaper to learn now than later. Read these from the
+> **`.oib` originals, not the TIFFs**: a plain TIFF export usually drops the PMT voltages and
+> laser powers entirely (§2a), so a TIFF-only check would silently "pass" having compared
+> nothing.
 
 > ⚠️ **What "one session" does *not* buy you: randomisation.** Identical *settings* do not
 > protect against *within-session* drift (laser power and PMT gain/temperature still wander
@@ -116,7 +121,8 @@ intensity per nucleus is the same in all three dilution groups A/B/C.
 > — rather than all of A, then all of B, then all of C. If the groups were acquired in blocks,
 > any monotone drift during the session maps straight onto the groups and is statistically
 > indistinguishable from biology. This is checkable after the fact: compare the acquisition
-> timestamps in the `.oib` metadata against the `sample-[ABC]` label. For Phase 1 the risk is
+> timestamps in the `.oib` metadata against the `sample-[ABC]` label (the plain TIFFs usually
+> do not carry usable acquisition timestamps — §2a). For Phase 1 the risk is
 > much lower (a binary call is far less drift-sensitive than an intensity), but the check is
 > free, so do it.
 
@@ -142,14 +148,69 @@ Consequences:
    [`Process_Folder.ijm`](./Process_Folder.ijm)) assume a **3-slice** stack
    (`Stack.toImages` then `getStackName()` for `-0001/-0002/-0003`). With a real 4-channel
    file they leave a fourth window open and `Merge Channels` silently ignores it. The slice
-   *order* happens to match CH1/CH2/CH3, but this must be verified once for how Bio-Formats
-   splits `.oib` (see §9).
+   *order* happens to match CH1/CH2/CH3, but this must be verified once for how the
+   `.oib` → `.tif` export splits channels and what it names the slices (see §2a and §9).
 3. **All `DyeName` fields are empty** (`Assign Dye Manually 1`) — the dyes are *inferred*
    from the file name and laser lines, not recorded by the microscope. Record them in the
    file name / a sidecar CSV for every acquisition.
 4. Acquisition was **line-sequential** (`SequentialMode = Line`). Good: this strongly limits
    spectral bleed-through between channels. Do **not** switch to simultaneous scanning if
    you want to keep cross-sample comparability.
+
+---
+
+## 2a. File format: analysis runs on `.tif`, the `.oib` is the raw original
+
+**Established fact:** the files Fiji opens are **TIFF**; the Olympus `.oib` is saved alongside
+them. That is a good arrangement — but only if the roles are assigned explicitly, because the
+two files are *not* interchangeable and the difference is invisible on screen.
+
+| | `.oib` (Olympus) | `.tif` (what the macros open) |
+|---|---|---|
+| Role | **raw original** — the legal record of the measurement | **derived working copy** |
+| Bit depth | 12-bit values in a 16-bit container | preserved *only if* exported as 16-bit, non-LUT, uncompressed |
+| PMT voltage, laser %, gain/offset, sequential mode | present | **usually lost** unless exported as OME-TIFF |
+| Pixel size / calibration | present | usually preserved |
+| Channel names | `-0001…-0004` | depends on the exporter — this is what the macros key on |
+| Dye names | empty (`Assign Dye Manually 1`) | empty |
+
+**Rules that follow:**
+
+1. **Never edit or re-save the `.oib`.** Keep it read-only. The strategy doc's Golden Rule
+   ("never overwrite raw images") applies to it first.
+2. **The `.tif` must be a *lossless* copy, or Phase 2 is void.** After export, verify on a
+   handful of files that the TIFF is `16-bit unsigned` (`Image › Type`) and that its
+   **max pixel value equals the max in the matching `.oib`**. A TIFF that was auto-converted
+   to 8-bit, or normalised to 0–4095 by a LUT, looks identical on screen and destroys every
+   intensity comparison. This is a 2-minute check that must be done **before** the batch runs.
+3. **Metadata lives in the `.oib`, so the QC table must be built from the `.oib`.** The
+   settings-equality assertion in §1 and the QC gate in §4 Step 1 (`PMTVoltage`,
+   `ExcitationOutPutLevel`, `AnalogPMTGain`/`Offset`) cannot be read out of a plain TIFF.
+   Either dump the `.oib` metadata per file (as `metadata.txt` was) or export as **OME-TIFF**,
+   which keeps the tags *and* makes the dataset tool-agnostic.
+4. **Prefer OME-TIFF as the export target.** It solves points 2 and 3 in one step and is the
+   format the guide and every downstream tool expect. If the microscope's own export cannot
+   produce it, `File › Import › Bio-Formats` with *save as OME-TIFF* does.
+5. **The `-000N` slice names the macros depend on are an artefact of the exporter, not of the
+   data.** `make-composit.ijm`, `make-composite_measure.ijm` and `Process_Folder.ijm` all
+   hard-code `<base>-0001/-0002/-0003`. That naming is what Bio-Formats produces when it
+   splits channels; a different importer (native TIFF open, `Stack › Tools › ...`, a
+   different Fiji version) produces `Channel=1`-style or plain names and the macros fail with
+   "Image not found". Confirm the convention **once** on the actual export workflow, then
+   freeze that workflow — do not let it drift between sessions.
+6. **`Process_Folder.ijm`'s suffix filter is `.tif`** — consistent with this workflow, but it
+   is a case-sensitive *substring* match: `.TIF`, `.tiff` and `.ome.tif` all behave
+   differently (`…ome.tif` happens to match, `.TIF` does not). Set the suffix deliberately per
+   batch and check the Fiji Log for the number of files actually processed.
+7. **Deposit the `.tif` used for analysis *and* the `.oib`** (or at least the per-file metadata
+   dump). A reviewer must be able to reproduce the numbers from the raw record, and the TIFF
+   alone may not contain enough provenance to do so.
+
+> ⚠️ **One risk specific to this dataset.** The CH1 hardware offset of −10 ADU (§4 Step 1) is
+> recorded in the `.oib`. If the TIFF exporter applies any "display" adjustment on the way
+> out, that offset may be applied twice, or clamped differently, or dropped. Compare the CH1
+> *minimum* pixel value between the `.oib` and its `.tif` for one field: they must be equal.
+> If they are not, the TIFF pipeline is measuring a different image than the one acquired.
 
 ---
 
@@ -225,7 +286,7 @@ the **Phase 2** deliverable.
 
 ```mermaid
 flowchart TD
-    A["Load .oib via Bio-Formats<br/>(import metadata, split channels)"] --> B["Drop CH4 transmitted light"]
+    A["Load .tif via Bio-Formats<br/>(16-bit, lossless; .oib kept as raw)"] --> B["Drop CH4 transmitted light"]
     B --> C["Set scale 0.6198 um/px<br/>verify 12-bit / 4095 ceiling"]
     C --> D["QC gate: saturation at 4095 +<br/>working ceiling 3200 +<br/>record PMT/laser settings per file"]
     D -->|fail| X["Re-acquire / re-image"]
@@ -242,9 +303,12 @@ flowchart TD
 
 ### Step 0 — Load raw, never measure processed pixels
 
-Import with **Bio-Formats** (`File › Import › Bio-Formats (Batch)`, *show metadata*,
-*split channels*). Keep the original 12-bit `uint16` values as the image you measure.
-The guide is explicit: measure intensity on **raw or illumination-corrected** data with
+Import the **`.tif` working copies** with Bio-Formats (`File › Import › Bio-Formats (Batch)`,
+*show metadata*, *split channels*), and build the QC/provenance table from the **`.oib`
+originals** (§2a). Keep the original 12-bit `uint16` values as the image you measure.
+Before the first batch run, confirm on a few files that the TIFF export preserved them:
+same bit depth (16-bit unsigned), same min/max pixel values as the matching `.oib`, no LUT
+applied. The guide is explicit: measure intensity on **raw or illumination-corrected** data with
 **minimal processing**
 ([Intensity](https://www.bioimagingguide.org/03_Image_analysis/Intensity.html)).
 
@@ -268,6 +332,7 @@ For each of the three samples record, from the raw channel:
 
 | Check | Rule |
 |---|---|
+| **TIFF fidelity** | the `.tif` being measured must match its `.oib` original: `Image › Type` = **16-bit unsigned**, and min/max pixel values identical per channel. A 8-bit or LUT-normalised export looks identical on screen and invalidates all intensity data (§2a) |
 | **Saturation (hard)** | fraction of pixels ≥ **4095** must be ≈ 0 % (and < 0.1 %) in every sample |
 | **Saturation (working ceiling)** | brightest pixels should stay **below 70–80 % of full scale = 2866–3276 ADU** (use **3200** as the round-number limit). With `PMTDetectingMode = Analog` the response already compresses *before* 4095, so "nothing hits 4095" is **not** proof of linearity. This is the limit used in [`imaging_and_processing_strategy.md`](./imaging_and_processing_strategy.md) §2A ("< 70–80 % of max bit depth: < 3200 on 12-bit") — adopt it here too, otherwise the QC gate is too permissive to catch the non-linearity it exists to catch |
 | **Hardware clipping** | ⚠️ `metadata.txt` records `AnalogPMTOffset = −1000` for **CH1 only** (CH2/CH3/CH4 are 0; lines 233/261/289/317). With `AnalogPMTGain = 1000` this appears as `Image 0 : AnalogPMTOffset −10` (line 23), i.e. a **−10 ADU baseline offset on the blue channel**. A negative pre-amp offset truncates true zeros at the `uint16` floor, so CH1 is **clipped at the bottom in hardware**. This directly violates the "never clamp negative pixels to 0" rule in §4 Step 3 — for CH1 it has already happened before the file was written. It does not affect a binary PI call (CH3 offset is 0), but it makes any CH1 background estimate a *lower* bound. Record the offset per channel in the QC table and set it to 0 in future acquisitions |
@@ -645,7 +710,9 @@ This is where image analysis most often goes wrong
   the reader to assume the floor is zero, which it is not (§0).
 * Report the saturation check for every panel: fraction of pixels at **4095** *and* the
   99.9th-percentile value against the **3200 ADU** working ceiling.
-* Deposit the raw `.oib`, the per-nucleus CSV, and the macro version used.
+* Deposit the `.tif` files actually analysed, the `.oib` raw originals (or a per-file metadata
+  dump from them), the per-nucleus CSV, and the macro version used. State in the methods which
+  file the numbers came from and that the export was verified lossless (§2a).
 
 ---
 
@@ -662,6 +729,7 @@ This is where image analysis most often goes wrong
 | Scope of the current work | validate the dead/live classifier; **no** cross-sample brightness comparison yet | most Phase 2 intensity rules are deferred (§0); threshold provenance and replication are not |
 | Baseline death | **known and accepted: every field contains some dead nuclei** | no zero-death reference exists → the uninfected control is a *baseline*, not zero; report `frac_dead` relative to it; a global bimodal fit becomes a legitimate threshold option (§0, §6) |
 | Z-stacks | none available — single plane only | the out-of-focus limitation below is accepted, not fixable |
+| File format | **analysis runs on `.tif`; the `.oib` is also saved and is the raw original** | measure the TIFF, build the QC/provenance table from the `.oib`, verify the export is lossless before the first batch (§2a) |
 
 **Still open:**
 
@@ -685,8 +753,19 @@ This is where image analysis most often goes wrong
    stays unanswered. **§5 "If the Phase 1 controls do not exist yet" gives the decision tree for
    each case**, including the no-controls branch (pooled mixture fit + a manual morphological
    audit) and a one-coverslip recipe for producing a mixed live/killed control. Fastest way to
-   answer this: list the `.oib` file names in the acquisition folder — a control is normally
+   answer this: list the file names in the acquisition folder (both `.tif` and `.oib`) — a
+   control is normally
    visible in the `h-…/pi-…/sample-…` token pattern.
+7. **TIFF export workflow — exactly how was the `.tif` produced?** (§2a) The options differ in
+   what survives: Olympus/`docx`-style native export, Bio-Formats *save as OME-TIFF*, or a
+   manual `File › Save As › Tiff`. Only the last two are safe for Phase 2, and only OME-TIFF
+   keeps the PMT/laser tags. Concretely: name the exporter and settings, then run the
+   bit-depth + min/max comparison against the `.oib` on ~5 files. Until this is known, the
+   Phase 2 intensity numbers are provisional.
+8. **Are the `.tif` and `.oib` in the same folder, and does `Process_Folder.ijm` see both?**
+   With `suffix = .tif` it opens only the TIFFs, which is correct — but if a future batch
+   changes the suffix to something looser, the same image could be processed twice from two
+   files. Keep the raw `.oib` in a separate read-only folder from the `.tif` working set.
 
 **Accepted limitation — single plane.** `SizeZ = 1` samples only ~0.6–1 µm of a ~5–10 µm
 thick epithelial cell, so bacteria above or below the nuclear plane are invisible and GFP
@@ -735,6 +814,7 @@ Full cross-check of every point the two documents share (performed against `meta
 | 95 % CIs / report uncertainty | §8 | §5 | ✅ agree |
 | "Object Count", "Mean Intensity per Bacterium" | not applicable to infection data | §4 lists them unqualified | ❌ **conflict → qualified in the strategy doc** (1.61 px/bacterium at 0.6198 µm/px makes per-bacterium metrics meaningless there) |
 | Dilution-response slope / linearity | §4 Step 1 "Linearity" check, §5 dilution-series control | §5: plot dilution curves, compare slopes in the dynamic range | ✅ agree; the strategy doc is the more detailed procedure — follow it for the calibration experiment |
+| File format | analysis runs on `.tif`, `.oib` also saved as the raw original; QC/provenance table must come from the `.oib` (§2a) | §3 Golden Rule: "never overwrite raw images (`.oib`, `.tif`)" | 🔄 **complementary.** The Golden Rule treats the two as equivalent; they are not — the `.oib` holds the PMT/laser tags a plain TIFF drops. `idea.md` §2a now assigns the roles and adds a lossless-export check |
 
 One point needed reconciling in the other direction: the strategy document lists **Object
 Count** and per-bacterium segmentation as metrics. That is achievable for a *bacteria-only*
@@ -761,6 +841,7 @@ experiment.
 | [`make-composite_measure.ijm`](./make-composite_measure.ijm) | Handle **4** slices (drop `TD1`); measure the **raw** red channel per nucleus (`pi_median`, `pi_mean`, `pi_max`) *and* the binary call, so the threshold can be re-chosen without re-segmenting; replace `setAutoThreshold("Otsu")` with a **fixed threshold passed in as a `#@` parameter** (ratio-to-background or absolute ADU); verify the `Invert LUT` polarity; add `Set Scale` (0.6198 µm/px); add a saturation check at 4095; emit one long-format CSV with `condition`, `group`, `replicate`, `field`, `pi_positive` columns |
 | [`Process_Folder.ijm`](./Process_Folder.ijm) | Same fixes; parse `sample-([ABC])` from the file name into a `group` column (plus a trailing field letter); make the hard-coded output path (`E:/01_PROJEKTY/12_bia_tibor/20261201/20261201/`) a `#@ File` parameter; add a `#@` threshold parameter; write a per-field summary (`n_nuclei`, `n_dead`, `frac_dead`) alongside the per-nucleus table. Since it already loops over a whole folder, it is the right place to **accumulate all per-nucleus PI values and derive one global threshold** |
 | [`make-composit.ijm`](./make-composit.ijm) | Fine as a preview tool; add a note that the 4th slice is ignored |
+| all three | They key on `<base>-0001/-0002/-0003`, which is produced by the **exporter**, not by the data (§2a). Confirm the slice names once on the real `.oib` → `.tif` export and freeze that export workflow. Keep `suffix = .tif` and store the raw `.oib` in a separate read-only folder so no batch ever picks up both copies of the same image |
 
 ### Phase 2 — add later
 
