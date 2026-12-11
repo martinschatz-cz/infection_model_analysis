@@ -291,10 +291,12 @@ flowchart TD
     C --> D["QC gate: saturation at 4095 +<br/>working ceiling 3200 +<br/>record PMT/laser settings per file"]
     D -->|fail| X["Re-acquire / re-image"]
     D -->|pass| E["Segment nuclei on CH1 (blue)<br/>StarDist 2D"]
+    E -.->|once, per batch| SA["Step 2a: segmentation audit<br/>precision / recall PER GROUP<br/>+ probThresh sensitivity check"]
+    SA -.-> I
     E --> R1["Export raw per-nucleus PI values<br/>for the WHOLE batch (pass 1)"]
     R1 --> T["Derive ONE fixed threshold<br/>from pooled PI distribution / controls"]
     T --> P1["PHASE 1 (now)<br/>Per nucleus: PI dead/live call<br/>+ frac_dead per field"]
-    E -.-> P2["PHASE 2 (later)<br/>Per nucleus + per field GFP brightness<br/>+ per-nucleus PI brightness"]
+    E -.-> P2["PHASE 2 (implemented)<br/>Phase2_Measure.ijm + Phase2_Report.ijm<br/>per nucleus + per field GFP brightness<br/>+ per-nucleus PI brightness"]
     P1 --> H["Long-format CSV:<br/>one row per nucleus<br/>+ condition column"]
     P2 -.-> H2["Long-format CSV:<br/>per nucleus + per field"]
     H --> I["Aggregate to the sample level<br/>(the experimental unit)"]
@@ -367,6 +369,53 @@ Notes:
   remove debris and doublets.
 * **Do not** use a per-image Otsu mask as the nucleus source — the nucleus source must be the
   blue-channel segmentation, independent of the red signal being classified (see §6).
+
+### Step 2a — Validating the segmentation
+
+StarDist 2D is the right segmenter and is what both phases use. The claim to be careful about
+is *"most reliable"*: that is a statement about the benchmark datasets a pretrained model was
+trained and tested on, **not** about these images. Nothing here replaces StarDist — a
+threshold + watershed is worse on touching nuclei, Cellpose carries the same
+"pretrained but unvalidated on your data" problem, and manual tracing is accurate but neither
+consistent nor scalable. What is missing is the evidence that it is reliable **here**, which
+only an audit can produce.
+
+Why segmentation error is not harmless in this experiment:
+
+| # | Issue | Consequence |
+|---|---|---|
+| 1 | **`n_nuclei` is in the denominator** of the primary readout (`gfp_*_net_per_nucleus`) | A systematic 5 % recall loss inflates the per-nucleus value by ~5 %. Benign *only* if identical across A/B/C — which nothing guarantees |
+| 2 | **Errors correlate with the class of interest** | Condensed, fragmented and pyknotic nuclei are exactly the PI-bright candidates (§4 Step 4, §9), and are exactly the shapes a generic nuclei model handles worst. Correlated error does not average out |
+| 3 | **A nucleus mask is not a cell mask** | Bacteria sit on membranes and in the extracellular space, so per-nucleus GFP mostly measures a region that is *not* where the bacteria are. Mask geometry biases the intensity, not just the area |
+| 4 | **`normalizeInput true` with `percentileBottom 1.0` / `percentileTop 99.8`** | Detection depends on each image's own histogram — structurally the same objection as per-image Otsu (§6), only milder. Debris in a field shifts its normalisation |
+| 5 | **No per-ROI confidence is exported** | With `probThresh 0.5` fixed, confident and borderline detections are indistinguishable, so the borderline ones cannot be audited selectively |
+| 6 | **Background subtraction uses mask area** (`net = intden − bg_mean × nuc_area_px`) | If mask size differs systematically between groups (smaller condensed nuclei), the subtraction is biased per group |
+| 7 | **Not bit-reproducible across environments** | TensorFlow / backend versions change results. Freeze and record the Fiji and StarDist versions |
+
+Mitigating fact, so this is not over-stated: at ~67 nuclei per 0.1007 mm² field the nuclei
+cover only a few percent of the frame, so crowding is modest and the classic
+merged-doublet failure is **not** the dominant risk here. The dominant risks are #1, #2 and #6.
+
+**The audit (do this once, before trusting any group comparison):**
+
+1. Pick ~5 fields per group (15 total), spanning the brightness range.
+2. Overlay the ROI outlines on the blue channel and count, by eye: **true positives**,
+   **missed nuclei**, **merged objects** (two nuclei, one ROI), **split objects** (one nucleus,
+   several ROIs). Precision = TP / (TP + FP), recall = TP / (TP + FN), where merged and split
+   objects count as errors of both kinds.
+3. Compute them **per group**, not pooled. The question is not "is the segmentation good?" but
+   **"is it equally good in A, B and C?"** Unequal recall between groups invalidates the
+   per-nucleus readout and must be reported.
+4. Record the numbers, the settings used, and the Fiji + StarDist versions in the same place as
+   the results.
+
+**Sensitivity check:** re-run the measurement pass at `probThresh` 0.3 and 0.7 (everything else
+frozen). If the fold-change between dilutions survives, the conclusion does not depend on the
+segmentation boundary. If it flips, it does — and that is the finding to report, not to hide.
+
+**Report segmentation as a covariate, not just as QC.** `n_nuclei` and `nuclei_area_fraction`
+are already columns in `phase2_per_field.csv`; if they differ between groups, the per-nucleus
+comparison is confounded by cell density and confluence, whatever the bacteria are doing.
 
 ### Step 3 — Background estimate *(shared; strict in Phase 2, informational in Phase 1)*
 
@@ -452,7 +501,12 @@ use object-based colocalization with single-label controls and correct for any c
 ([Colocalization](https://www.bioimagingguide.org/03_Image_analysis/Colocalization.html)).
 With 1.6 px bacteria, pixel-based correlation (Pearson/Manders) is not trustworthy here.
 
-### Step 5 — Phase 2 (later): two levels of GFP measurement
+### Step 5 — Phase 2: two levels of GFP measurement
+
+> ✅ **Implemented** as [`Phase2_Measure.ijm`](./Phase2_Measure.ijm) (pixel pass → CSV) and
+> [`Phase2_Report.ijm`](./Phase2_Report.ijm) (arithmetic + statistics). Column names below are the
+> design names; the macros use `gfp_mean` / `gfp_intden` / `fov_gfp_*` etc. — the mapping is in
+> [`Phase2_Measure.md`](./Phase2_Measure.md) and [`Phase2_Report.md`](./Phase2_Report.md).
 
 Because `atb-neg` means no antibiotic kill-off step, the GFP channel contains **both**
 bacteria associated with cells and bacteria settled on the glass outside cells. Report
@@ -491,7 +545,8 @@ an infection effect.
 
 **Phase 2 also re-opens the red channel as a brightness measure.** Before doing so, confirm
 the PI channel is not compressed: plot the per-nucleus `pi_median` distribution per group and
-check nothing piles up near 4095. If it does, report PI only as a fraction, even in Phase 2.
+check nothing piles up near the ceilings — 4095 ADU (ADC) or ~3200 ADU (Analog-PMT working
+ceiling, §3). If it does, report PI only as a fraction, even in Phase 2.
 
 ---
 
@@ -710,6 +765,10 @@ This is where image analysis most often goes wrong
   the reader to assume the floor is zero, which it is not (§0).
 * Report the saturation check for every panel: fraction of pixels at **4095** *and* the
   99.9th-percentile value against the **3200 ADU** working ceiling.
+* Report the **segmentation audit** (§4 Step 2a): precision and recall per group, the
+  `probThresh` / `nmsThresh` / normalisation percentiles and area filter used, and the Fiji and
+  StarDist versions. A per-nucleus readout is only as trustworthy as its denominator, and
+  "we used StarDist" is not evidence that it worked on these images.
 * Deposit the `.tif` files actually analysed, the `.oib` raw originals (or a per-file metadata
   dump from them), the per-nucleus CSV, and the macro version used. State in the methods which
   file the numbers came from and that the export was verified lossless (§2a).
@@ -766,6 +825,20 @@ This is where image analysis most often goes wrong
    With `suffix = .tif` it opens only the TIFFs, which is correct — but if a future batch
    changes the suffix to something looser, the same image could be processed twice from two
    files. Keep the raw `.oib` in a separate read-only folder from the `.tif` working set.
+9. **Settings-equality assertion — where should it read from?** (§4 Step 0, §11)
+   `Phase2_Measure.ijm` deliberately does **not** implement the "abort unless
+   `PMTVoltage`/`ExcitationOutPutLevel`/`ZoomValue`/`IntegrationCount` match across all files"
+   check, because those tags are not in the plain `.tif` (§2a). Two ways to close the gap:
+   (a) export a per-file metadata dump from the `.oib` (or use OME-TIFF, which keeps the tags)
+   and have the macro read it; or (b) maintain the four values as extra columns in
+   `samples.csv` and assert on those. (b) is one afternoon of work and needs no exporter change;
+   until then the only guard is the QC table, which catches the consequence (different means,
+   different saturation) but not the cause.
+10. **Segmentation audit — done yet?** (§4 Step 2a) Precision and recall of the StarDist masks
+   on *these* images are unknown, and `n_nuclei` is the denominator of the primary Phase 2
+   readout. The decisive question is not whether the segmentation is good but whether it is
+   **equally** good in A, B and C. Needs ~15 fields scored by eye plus a `probThresh` 0.3 / 0.7
+   re-run; until then every `*_per_nucleus` number carries an unquantified systematic.
 
 **Accepted limitation — single plane.** `SizeZ = 1` samples only ~0.6–1 µm of a ~5–10 µm
 thick epithelial cell, so bacteria above or below the nuclear plane are invisible and GFP
@@ -806,6 +879,7 @@ Full cross-check of every point the two documents share (performed against `meta
 | Flat-field | `Corr Bright OnOff = 0` → not applied; correct or restrict to centre | §2B/§3: acquire a flat-field reference, divide by it | ✅ agree; `idea.md` now lists the flat-field **control** in §5 |
 | Dark frame | absent | §2B: recommended (camera pedestal) | ➕ **gap → fixed** in §5 |
 | Segmentation vs measurement | keep separate; segment on blue, measure red/green | §3: keep segmentation and quantification separate | ✅ agree |
+| Segmentation **validation** | the segmenter must be audited per group before a per-nucleus denominator is trusted (§4 Step 2a) | §3: segmentation is "optional mask generation", not validated | ➕ **gap → fixed.** Optional where the metric is whole-field intensity, but not where `n_nuclei` divides the readout |
 | LoD | ratio-to-background `k × pi_bg` | §5: `LoD = Mean_blank + 3·SD_blank` | 🔄 **same construct, now merged** — §4 Step 4 expresses the cut-off as `mean_bg + k·SD_bg` so `k` inherits the LoD's meaning |
 | Randomised order | absent | §2C: interleave samples/dilutions | ➕ **gap → fixed** in §1 and §7 |
 | FOVs per replicate | 5–10 fields | §2C: 8–15 FOVs for sparse high dilutions | 🔄 **reconciled** in §7 — different regimes; the sparsest readout sets the number |
@@ -843,15 +917,32 @@ experiment.
 | [`make-composit.ijm`](./make-composit.ijm) | Fine as a preview tool; add a note that the 4th slice is ignored |
 | all three | They key on `<base>-0001/-0002/-0003`, which is produced by the **exporter**, not by the data (§2a). Confirm the slice names once on the real `.oib` → `.tif` export and freeze that export workflow. Keep `suffix = .tif` and store the raw `.oib` in a separate read-only folder so no batch ever picks up both copies of the same image |
 
-### Phase 2 — add later
+### Phase 2 — implemented
 
-* Move `Subtract Background rolling=50` off the measured image; measure background in
-  cell-free ROIs and subtract arithmetically (no clamping of negatives).
-* Add the whole-field GFP measurements and the `associated_fraction` diagnostic.
-* Assert `PMTVoltage`/`ExcitationOutPutLevel`/`ZoomValue` match across all files and abort if
-  not; read numeric dilution factors from a sidecar `samples.csv`.
-* Re-open PI as a brightness measure only after checking the PI distribution is not
-  compressed near 4095.
+The Phase 2 spec (§4 Step 5) is now implemented as a **pair** of macros, split so that the
+expensive pixel pass runs once and the arithmetic can be re-run freely:
+
+| Macro | Docs | What it covers from this document |
+|---|---|---|
+| [`Phase2_Measure.ijm`](./Phase2_Measure.ijm) | [`Phase2_Measure.md`](./Phase2_Measure.md) | Step 1 QC gate (saturation at 4095 / working ceiling 3200), Step 3 background in cell-free ROIs, raw per-nucleus GFP + PI statistics, whole-field statistics, nuclear area fraction, **one pooled global GFP threshold** (§6), `samples.csv` sidecar (§7) |
+| [`Phase2_Report.ijm`](./Phase2_Report.ijm) | [`Phase2_Report.md`](./Phase2_Report.md) | Arithmetic background subtraction with **no clamping of negatives**, `associated_fraction` + extracellular split (Step 5), group summary, Welch tests in log space with CI, replicate / pseudoreplication check (§7), PI-compression check (§8) |
+
+Status of the four original bullet points:
+
+* ✅ `Subtract Background rolling=50` is **absent** from both new macros — background is measured in
+  cell-free ROIs (3–5 random discs per image per channel, screened against the segmented nuclei)
+  and subtracted arithmetically downstream. Negatives are kept.
+* ✅ Whole-field GFP measurements and `associated_fraction` are in, together with
+  `extracellular_gfp_net_per_um2`, so a settling/adhesion artefact cannot masquerade as infection.
+* ⚠️ Partially done: numeric group/condition/replicate come from `samples.csv`, and the QC table
+  reports saturation and whole-field means per image. The **settings-equality assertion is not
+  implemented** — `PMTVoltage`/`ExcitationOutPutLevel`/`ZoomValue`/`IntegrationCount` are not in the
+  plain `.tif` (§2a), so the check needs the `.oib` metadata dump or a sidecar. Tracked in §9.
+* ✅ PI is re-opened as brightness, guarded: the report refuses to treat PI medians as measurements
+  if any kept field exceeds the 3200 ADU working ceiling.
+
+Deliberately **not** changed: the three original macros. The Phase 2 work is additive, so the
+Phase 1 discussion above is still open and the 3-slice convention issue (§2, §2a) is still live.
 
 See the companion docs [`make-composite_measure.md`](./make-composite_measure.md),
 [`Process_Folder.md`](./Process_Folder.md) and [`make-composit.md`](./make-composit.md)
